@@ -1,0 +1,28 @@
+{
+ "request": {
+  "template": "/v3/routes/{route_id}",
+  "path": "/v3/routes/1",
+  "query": ""
+ },
+ "status": 200,
+ "definition": "V3.RouteResponse",
+ "recorded_at": "2026-12-07T00:40:41.270Z",
+ "body": {
+  "route": {
+   "route_service_status": {
+    "description": "Good Service",
+    "timestamp": "2026-12-07T00:40:40.9314811+00:00"
+   },
+   "route_type": 0,
+   "route_id": 1,
+   "route_name": "Alamein",
+   "route_number": "",
+   "route_gtfs_id": "2-ALM",
+   "geopath": []
+  },
+  "status": {
+   "version": "3.0",
+   "health": 1
+  }
+ }
+}

@@ -1,0 +1,419 @@
+{
+ "request": {
+  "template": "/v3/disruptions/route/{route_id}",
+  "path": "/v3/disruptions/route/1",
+  "query": ""
+ },
+ "status": 200,
+ "definition": "V3.DisruptionsResponse",
+ "recorded_at": "2026-12-07T00:40:45.404Z",
+ "body": {
+  "disruptions": {
+   "general": [],
+   "metro_train": [
+    {
+     "disruption_id": 375088,
+     "title": "Southern Cross Station lift and escalator maintenance works: September 2026 until late 2027",
+     "url": "http://ptv.vic.gov.au/live-travel-updates/article/page/disruptions/disruptions-information/article/southern-cross-station-temporary-pedestrian-access-changes-from-september-2026-until-late-2027/",
+     "description": "Southern Cross Station lift and escalator maintenance works: September 2026 until late 2027",
+     "disruption_status": "Current",
+     "disruption_type": "Travel Alert",
+     "published_on": "2026-11-25T01:32:34Z",
+     "last_updated": "2026-11-25T01:32:35Z",
+     "from_date": "2026-11-25T01:31:00Z",
+     "to_date": null,
+     "routes": [
+      {
+       "route_type": 0,
+       "route_id": 1,
+       "route_name": "Alamein",
+       "route_number": "",
+       "route_gtfs_id": "2-ALM",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 2,
+       "route_name": "Belgrave",
+       "route_number": "",
+       "route_gtfs_id": "2-BEG",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 3,
+       "route_name": "Craigieburn",
+       "route_number": "",
+       "route_gtfs_id": "2-CGB",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 4,
+       "route_name": "Cranbourne",
+       "route_number": "",
+       "route_gtfs_id": "2-CBE",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 6,
+       "route_name": "Frankston",
+       "route_number": "",
+       "route_gtfs_id": "2-FKN",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 7,
+       "route_name": "Glen Waverley",
+       "route_number": "",
+       "route_gtfs_id": "2-GWY",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 8,
+       "route_name": "Hurstbridge",
+       "route_number": "",
+       "route_gtfs_id": "2-HBE",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 9,
+       "route_name": "Lilydale",
+       "route_number": "",
+       "route_gtfs_id": "2-LIL",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 5,
+       "route_name": "Mernda",
+       "route_number": "",
+       "route_gtfs_id": "2-MDD",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 11,
+       "route_name": "Pakenham",
+       "route_number": "",
+       "route_gtfs_id": "2-PKM",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 12,
+       "route_name": "Sandringham",
+       "route_number": "",
+       "route_gtfs_id": "2-SHM",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 14,
+       "route_name": "Sunbury",
+       "route_number": "",
+       "route_gtfs_id": "2-SUY",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 15,
+       "route_name": "Upfield",
+       "route_number": "",
+       "route_gtfs_id": "2-UFD",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 16,
+       "route_name": "Werribee",
+       "route_number": "",
+       "route_gtfs_id": "2-WER",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 17,
+       "route_name": "Williamstown",
+       "route_number": "",
+       "route_gtfs_id": "2-WIL",
+       "direction": null
+      }
+     ],
+     "stops": [],
+     "colour": "#2F39A9",
+     "display_on_board": false,
+     "display_status": false
+    },
+    {
+     "disruption_id": 375087,
+     "title": "Southern Cross Station: Temporary pedestrian access changes from September 2026 until late 2027",
+     "url": "http://ptv.vic.gov.au/live-travel-updates/article/southern-cross-station-temporary-pedestrian-access-changes-from-september-2026-until-late-2027",
+     "description": "Southern Cross Station will be affected by temporary pedestrian access changes from September 2026 until late 2027, due to lift and escalator maintenance works.",
+     "disruption_status": "Current",
+     "disruption_type": "Station detour",
+     "published_on": "2026-11-25T01:25:39Z",
+     "last_updated": "2026-11-25T01:30:09Z",
+     "from_date": "2026-11-25T01:14:00Z",
+     "to_date": null,
+     "routes": [
+      {
+       "route_type": 0,
+       "route_id": 1,
+       "route_name": "Alamein",
+       "route_number": "",
+       "route_gtfs_id": "2-ALM",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 2,
+       "route_name": "Belgrave",
+       "route_number": "",
+       "route_gtfs_id": "2-BEG",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 3,
+       "route_name": "Craigieburn",
+       "route_number": "",
+       "route_gtfs_id": "2-CGB",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 4,
+       "route_name": "Cranbourne",
+       "route_number": "",
+       "route_gtfs_id": "2-CBE",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 6,
+       "route_name": "Frankston",
+       "route_number": "",
+       "route_gtfs_id": "2-FKN",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 7,
+       "route_name": "Glen Waverley",
+       "route_number": "",
+       "route_gtfs_id": "2-GWY",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 8,
+       "route_name": "Hurstbridge",
+       "route_number": "",
+       "route_gtfs_id": "2-HBE",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 9,
+       "route_name": "Lilydale",
+       "route_number": "",
+       "route_gtfs_id": "2-LIL",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 5,
+       "route_name": "Mernda",
+       "route_number": "",
+       "route_gtfs_id": "2-MDD",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 11,
+       "route_name": "Pakenham",
+       "route_number": "",
+       "route_gtfs_id": "2-PKM",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 12,
+       "route_name": "Sandringham",
+       "route_number": "",
+       "route_gtfs_id": "2-SHM",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 14,
+       "route_name": "Sunbury",
+       "route_number": "",
+       "route_gtfs_id": "2-SUY",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 15,
+       "route_name": "Upfield",
+       "route_number": "",
+       "route_gtfs_id": "2-UFD",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 16,
+       "route_name": "Werribee",
+       "route_number": "",
+       "route_gtfs_id": "2-WER",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 17,
+       "route_name": "Williamstown",
+       "route_number": "",
+       "route_gtfs_id": "2-WIL",
+       "direction": null
+      }
+     ],
+     "stops": [
+      {
+       "stop_id": 1181,
+       "stop_name": "Southern Cross "
+      }
+     ],
+     "colour": "#ffbb00",
+     "display_on_board": false,
+     "display_status": false
+    },
+    {
+     "disruption_id": 323905,
+     "title": "Alamein, Belgrave, Glen Waverley and Lilydale line stations: Temporary car park closures and pedestrian access changes until further notice",
+     "url": "http://ptv.vic.gov.au/live-travel-updates/article/alamein-belgrave-glen-waverley-and-lilydale-line-stations-temporary-car-park-closures-and-pedestrian-access-changes-until-further-notice",
+     "description": "Stations on the Alamein, Belgrave, Glen Waverley and Lilydale lines will be affected by temporary car park closures, platform closures and changes to pedestrian access at select times, due to works as part of the Level Crossing Removal Project and other maintenance works.",
+     "disruption_status": "Current",
+     "disruption_type": "Planned Closure",
+     "published_on": "2024-10-29T04:29:05Z",
+     "last_updated": "2026-11-23T05:50:03Z",
+     "from_date": "2024-10-28T10:54:00Z",
+     "to_date": null,
+     "routes": [
+      {
+       "route_type": 0,
+       "route_id": 2,
+       "route_name": "Belgrave",
+       "route_number": "",
+       "route_gtfs_id": "2-BEG",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 9,
+       "route_name": "Lilydale",
+       "route_number": "",
+       "route_gtfs_id": "2-LIL",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 1,
+       "route_name": "Alamein",
+       "route_number": "",
+       "route_gtfs_id": "2-ALM",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 7,
+       "route_name": "Glen Waverley",
+       "route_number": "",
+       "route_gtfs_id": "2-GWY",
+       "direction": null
+      }
+     ],
+     "stops": [],
+     "colour": "#ffd500",
+     "display_on_board": false,
+     "display_status": false
+    },
+    {
+     "disruption_id": 375815,
+     "title": "East Richmond Station: Due to planned maintenance from 10am to 2pm on Monday 14 December, EFTPOS and Card payments will be unavailable for topping up at this location during the outage.",
+     "url": "http://ptv.vic.gov.au/live-travel-updates/",
+     "description": "East Richmond Station: Due to planned maintenance from 10am to 2pm on Monday 14 December, EFTPOS and Card payments will be unavailable for topping up at this location during the outage.",
+     "disruption_status": "Planned",
+     "disruption_type": "Power outage",
+     "published_on": "2026-12-05T21:35:18Z",
+     "last_updated": "2026-12-05T21:35:19Z",
+     "from_date": "2026-12-13T23:00:00Z",
+     "to_date": "2026-12-14T03:00:00Z",
+     "routes": [
+      {
+       "route_type": 0,
+       "route_id": 1,
+       "route_name": "Alamein",
+       "route_number": "",
+       "route_gtfs_id": "2-ALM",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 2,
+       "route_name": "Belgrave",
+       "route_number": "",
+       "route_gtfs_id": "2-BEG",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 7,
+       "route_name": "Glen Waverley",
+       "route_number": "",
+       "route_gtfs_id": "2-GWY",
+       "direction": null
+      },
+      {
+       "route_type": 0,
+       "route_id": 9,
+       "route_name": "Lilydale",
+       "route_number": "",
+       "route_gtfs_id": "2-LIL",
+       "direction": null
+      }
+     ],
+     "stops": [
+      {
+       "stop_id": 1059,
+       "stop_name": "East Richmond "
+      }
+     ],
+     "colour": "#ffd500",
+     "display_on_board": true,
+     "display_status": false
+    }
+   ],
+   "metro_tram": [],
+   "metro_bus": [],
+   "regional_train": [],
+   "regional_coach": [],
+   "regional_bus": [],
+   "school_bus": [],
+   "telebus": [],
+   "night_bus": [],
+   "ferry": [],
+   "interstate_train": [],
+   "skybus": [],
+   "taxi": []
+  },
+  "status": {
+   "version": "3.0",
+   "health": 1
+  }
+ }
+}

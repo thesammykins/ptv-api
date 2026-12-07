@@ -1,0 +1,32 @@
+{
+ "request": {
+  "template": "/v3/directions/route/{route_id}",
+  "path": "/v3/directions/route/1",
+  "query": ""
+ },
+ "status": 200,
+ "definition": "V3.DirectionsResponse",
+ "recorded_at": "2026-12-07T00:40:43.680Z",
+ "body": {
+  "directions": [
+   {
+    "route_direction_description": "Trains depart Camberwell stopping at Riversdale, Willison, Hartwell, Burwood and Ashburton to Alamein. Connections from the city are available at Camberwell.\r\nDuring weekday peak periods, some services originate from Flinders Street and run via Richmond, East Richmond, Burnley, Hawthorn, Glenferrie and Auburn to Camberwell, before continuing to Alamein, stopping at all stations. During afternoon peak periods, some trains run via the City Loop.\r\n\r\nCity stations: Flinders Street, Southern Cross, Flagstaff, Melbourne Central and Parliament.\r\n\r\nExceptions and Special running conditions\r\nNight Network services approximately hourly overnight on Friday and Saturday nights.\r\nTrains may run to altered schedules or be replaced by buses during weekends, public holidays or late at night.",
+    "direction_id": 0,
+    "direction_name": "Alamein",
+    "route_id": 1,
+    "route_type": 0
+   },
+   {
+    "route_direction_description": "Trains depart Alamein and run via Ashburton, Burwood, Hartwell, Willison, Riversdale, and Camberwell.   \r\nConnections to the city are available at Camberwell.  \r\nDuring weekday peak periods, trains continue from Camberwell via Auburn, Glenferrie, Hawthorn, Burnley, East   \r\nRichmond, and Richmond to Flinders Street. These trains run via the City Loop during morning peak periods.  \r\nAt other times, connections to the city are available from Camberwell. \r\n  \r\nCity stations: Parliament, Melbourne Central, Flagstaff, Southern Cross, and Flinders Street. \r\n \r\nExceptions and Special running conditions  \r\nNight Network services run approximately hourly overnight on Friday and Saturday nights.   \r\nTrains may not operate on their usual schedule during weekends, public holidays, or late at night. During these periods, some services are replaced by buses.",
+    "direction_id": 1,
+    "direction_name": "City",
+    "route_id": 1,
+    "route_type": 0
+   }
+  ],
+  "status": {
+   "version": "3.0",
+   "health": 1
+  }
+ }
+}

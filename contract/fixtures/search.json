@@ -1,0 +1,1416 @@
+{
+ "request": {
+  "template": "/v3/search/{search_term}",
+  "path": "/v3/search/Flinders%20Street",
+  "query": ""
+ },
+ "status": 200,
+ "definition": "V3.SearchResult",
+ "recorded_at": "2026-12-07T00:40:41.710Z",
+ "body": {
+  "stops": [
+   {
+    "stop_distance": 0,
+    "stop_suburb": "Melbourne City",
+    "route_type": 2,
+    "routes": [
+     {
+      "route_name": "City (Queen Victoria Market) - Garden City",
+      "route_number": "234",
+      "route_type": 2,
+      "route_id": 8118,
+      "route_gtfs_id": "4-234",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "City (Queen Victoria Market) - Garden City via South Melbourne",
+      "route_number": "236",
+      "route_type": 2,
+      "route_id": 8263,
+      "route_gtfs_id": "4-236",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "City (Queen Victoria Market) - Gardenvale",
+      "route_number": "605",
+      "route_type": 2,
+      "route_id": 16077,
+      "route_gtfs_id": "4-605",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     }
+    ],
+    "stop_latitude": -37.81916,
+    "stop_longitude": 144.961945,
+    "stop_sequence": 0,
+    "stop_id": 18030,
+    "stop_name": "Banana Alley Vaults/Flinders St ",
+    "stop_landmark": "Banana Alley Vaults"
+   },
+   {
+    "stop_distance": 0,
+    "stop_suburb": "Docklands",
+    "route_type": 1,
+    "routes": [
+     {
+      "route_name": "Waterfront City Docklands -  Wattle Park",
+      "route_number": "70",
+      "route_type": 1,
+      "route_id": 940,
+      "route_gtfs_id": "3-070",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Vermont South - Central Pier Docklands",
+      "route_number": "75",
+      "route_type": 1,
+      "route_id": 958,
+      "route_gtfs_id": "3-075",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "City Circle (Free Tourist Tram)",
+      "route_number": "35",
+      "route_type": 1,
+      "route_id": 15834,
+      "route_gtfs_id": "3-035",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     }
+    ],
+    "stop_latitude": -37.8217239,
+    "stop_longitude": 144.953217,
+    "stop_sequence": 0,
+    "stop_id": 2874,
+    "stop_name": "D6-Flinders Street West/Flinders St ",
+    "stop_landmark": "Flinders Street West"
+   },
+   {
+    "stop_distance": 0,
+    "stop_suburb": "Portland",
+    "route_type": 2,
+    "routes": [
+     {
+      "route_name": "Portland - North",
+      "route_number": "1",
+      "route_type": 2,
+      "route_id": 1355,
+      "route_gtfs_id": "6-PT1",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     }
+    ],
+    "stop_latitude": -38.3310165,
+    "stop_longitude": 141.603638,
+    "stop_sequence": 0,
+    "stop_id": 21686,
+    "stop_name": "Flinders St/Dutton St ",
+    "stop_landmark": ""
+   },
+   {
+    "stop_distance": 0,
+    "stop_suburb": "Rye",
+    "route_type": 2,
+    "routes": [
+     {
+      "route_name": "Frankston Station - Portsea via Dromana & Rosebud & Sorrento",
+      "route_number": "788",
+      "route_type": 2,
+      "route_id": 19345,
+      "route_gtfs_id": "4-788",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     }
+    ],
+    "stop_latitude": -38.36551,
+    "stop_longitude": 144.800034,
+    "stop_sequence": 0,
+    "stop_id": 13708,
+    "stop_name": "Flinders St/Point Nepean Rd ",
+    "stop_landmark": ""
+   },
+   {
+    "stop_distance": 0,
+    "stop_suburb": "Melbourne City",
+    "route_type": 2,
+    "routes": [
+     {
+      "route_name": "City (Queen Victoria Market) - Garden City",
+      "route_number": "234",
+      "route_type": 2,
+      "route_id": 8118,
+      "route_gtfs_id": "4-234",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "City (Queen Victoria Market) - Garden City via South Melbourne",
+      "route_number": "236",
+      "route_type": 2,
+      "route_id": 8263,
+      "route_gtfs_id": "4-236",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     }
+    ],
+    "stop_latitude": -37.8194923,
+    "stop_longitude": 144.961075,
+    "stop_sequence": 0,
+    "stop_id": 18127,
+    "stop_name": "Flinders St/Queens Bridge St ",
+    "stop_landmark": ""
+   },
+   {
+    "stop_distance": 0,
+    "stop_suburb": "Melbourne City",
+    "route_type": 1,
+    "routes": [
+     {
+      "route_name": "Melbourne University - Carnegie",
+      "route_number": "67",
+      "route_type": 1,
+      "route_id": 913,
+      "route_gtfs_id": "3-067",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "West Coburg - Toorak",
+      "route_number": "58",
+      "route_type": 1,
+      "route_id": 11529,
+      "route_gtfs_id": "3-058",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Melbourne University - East Malvern",
+      "route_number": "3",
+      "route_type": 1,
+      "route_id": 15833,
+      "route_gtfs_id": "3-003",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     }
+    ],
+    "stop_latitude": -37.8195152,
+    "stop_longitude": 144.961243,
+    "stop_sequence": 0,
+    "stop_id": 3111,
+    "stop_name": "Flinders St/Queens Bridge St #1 ",
+    "stop_landmark": ""
+   },
+   {
+    "stop_distance": 0,
+    "stop_suburb": "Melbourne City",
+    "route_type": 3,
+    "routes": [
+     {
+      "route_name": "Alamein",
+      "route_number": "",
+      "route_type": 0,
+      "route_id": 1,
+      "route_gtfs_id": "2-ALM",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Belgrave",
+      "route_number": "",
+      "route_type": 0,
+      "route_id": 2,
+      "route_gtfs_id": "2-BEG",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Craigieburn",
+      "route_number": "",
+      "route_type": 0,
+      "route_id": 3,
+      "route_gtfs_id": "2-CGB",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Mernda",
+      "route_number": "",
+      "route_type": 0,
+      "route_id": 5,
+      "route_gtfs_id": "2-MDD",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Frankston",
+      "route_number": "",
+      "route_type": 0,
+      "route_id": 6,
+      "route_gtfs_id": "2-FKN",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Glen Waverley",
+      "route_number": "",
+      "route_type": 0,
+      "route_id": 7,
+      "route_gtfs_id": "2-GWY",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Hurstbridge",
+      "route_number": "",
+      "route_type": 0,
+      "route_id": 8,
+      "route_gtfs_id": "2-HBE",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Lilydale",
+      "route_number": "",
+      "route_type": 0,
+      "route_id": 9,
+      "route_gtfs_id": "2-LIL",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Sandringham",
+      "route_number": "",
+      "route_type": 0,
+      "route_id": 12,
+      "route_gtfs_id": "2-SHM",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Upfield",
+      "route_number": "",
+      "route_type": 0,
+      "route_id": 15,
+      "route_gtfs_id": "2-UFD",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Werribee",
+      "route_number": "",
+      "route_type": 0,
+      "route_id": 16,
+      "route_gtfs_id": "2-WER",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Williamstown",
+      "route_number": "",
+      "route_type": 0,
+      "route_id": 17,
+      "route_gtfs_id": "2-WIL",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Flemington Racecourse",
+      "route_number": "",
+      "route_type": 0,
+      "route_id": 1482,
+      "route_gtfs_id": "2-RCE",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Batemans Bay - Melbourne via Bairnsdale",
+      "route_number": "",
+      "route_type": 3,
+      "route_id": 1717,
+      "route_gtfs_id": "5-V09",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Batemans Bay - Melbourne via Bairnsdale",
+      "route_number": "",
+      "route_type": 3,
+      "route_id": 1717,
+      "route_gtfs_id": "1-V09",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Canberra - Melbourne via Bairnsdale",
+      "route_number": "",
+      "route_type": 3,
+      "route_id": 1718,
+      "route_gtfs_id": "5-V13",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Canberra - Melbourne via Bairnsdale",
+      "route_number": "",
+      "route_type": 3,
+      "route_id": 1718,
+      "route_gtfs_id": "1-V13",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Sale - Melbourne via Maffra & Traralgon",
+      "route_number": "",
+      "route_type": 3,
+      "route_id": 1719,
+      "route_gtfs_id": "5-V43",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Sale - Melbourne via Maffra & Traralgon",
+      "route_number": "",
+      "route_type": 3,
+      "route_id": 1719,
+      "route_gtfs_id": "1-V43",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Cowes and Inverloch - Melbourne via Dandenong & Koo Wee Rup",
+      "route_number": "",
+      "route_type": 3,
+      "route_id": 1720,
+      "route_gtfs_id": "5-V15",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     }
+    ],
+    "stop_latitude": -37.81831,
+    "stop_longitude": 144.966965,
+    "stop_sequence": 0,
+    "stop_id": 1071,
+    "stop_name": "Flinders Street Railway Station ",
+    "stop_landmark": ""
+   },
+   {
+    "stop_distance": 0,
+    "stop_suburb": "Melbourne City",
+    "route_type": 0,
+    "routes": [
+     {
+      "route_name": "Alamein",
+      "route_number": "",
+      "route_type": 0,
+      "route_id": 1,
+      "route_gtfs_id": "2-ALM",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Belgrave",
+      "route_number": "",
+      "route_type": 0,
+      "route_id": 2,
+      "route_gtfs_id": "2-BEG",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Craigieburn",
+      "route_number": "",
+      "route_type": 0,
+      "route_id": 3,
+      "route_gtfs_id": "2-CGB",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Mernda",
+      "route_number": "",
+      "route_type": 0,
+      "route_id": 5,
+      "route_gtfs_id": "2-MDD",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Frankston",
+      "route_number": "",
+      "route_type": 0,
+      "route_id": 6,
+      "route_gtfs_id": "2-FKN",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Glen Waverley",
+      "route_number": "",
+      "route_type": 0,
+      "route_id": 7,
+      "route_gtfs_id": "2-GWY",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Hurstbridge",
+      "route_number": "",
+      "route_type": 0,
+      "route_id": 8,
+      "route_gtfs_id": "2-HBE",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Lilydale",
+      "route_number": "",
+      "route_type": 0,
+      "route_id": 9,
+      "route_gtfs_id": "2-LIL",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Sandringham",
+      "route_number": "",
+      "route_type": 0,
+      "route_id": 12,
+      "route_gtfs_id": "2-SHM",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Upfield",
+      "route_number": "",
+      "route_type": 0,
+      "route_id": 15,
+      "route_gtfs_id": "2-UFD",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Werribee",
+      "route_number": "",
+      "route_type": 0,
+      "route_id": 16,
+      "route_gtfs_id": "2-WER",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Williamstown",
+      "route_number": "",
+      "route_type": 0,
+      "route_id": 17,
+      "route_gtfs_id": "2-WIL",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Flemington Racecourse",
+      "route_number": "",
+      "route_type": 0,
+      "route_id": 1482,
+      "route_gtfs_id": "2-RCE",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Batemans Bay - Melbourne via Bairnsdale",
+      "route_number": "",
+      "route_type": 3,
+      "route_id": 1717,
+      "route_gtfs_id": "5-V09",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Batemans Bay - Melbourne via Bairnsdale",
+      "route_number": "",
+      "route_type": 3,
+      "route_id": 1717,
+      "route_gtfs_id": "1-V09",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Canberra - Melbourne via Bairnsdale",
+      "route_number": "",
+      "route_type": 3,
+      "route_id": 1718,
+      "route_gtfs_id": "5-V13",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Canberra - Melbourne via Bairnsdale",
+      "route_number": "",
+      "route_type": 3,
+      "route_id": 1718,
+      "route_gtfs_id": "1-V13",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Sale - Melbourne via Maffra & Traralgon",
+      "route_number": "",
+      "route_type": 3,
+      "route_id": 1719,
+      "route_gtfs_id": "5-V43",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Sale - Melbourne via Maffra & Traralgon",
+      "route_number": "",
+      "route_type": 3,
+      "route_id": 1719,
+      "route_gtfs_id": "1-V43",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Cowes and Inverloch - Melbourne via Dandenong & Koo Wee Rup",
+      "route_number": "",
+      "route_type": 3,
+      "route_id": 1720,
+      "route_gtfs_id": "5-V15",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     }
+    ],
+    "stop_latitude": -37.81831,
+    "stop_longitude": 144.966965,
+    "stop_sequence": 0,
+    "stop_id": 1071,
+    "stop_name": "Flinders Street Station",
+    "stop_landmark": ""
+   },
+   {
+    "stop_distance": 0,
+    "stop_suburb": "Melbourne City",
+    "route_type": 1,
+    "routes": [
+     {
+      "route_name": "North Coburg - Flinders Street Station",
+      "route_number": "19",
+      "route_type": 1,
+      "route_id": 725,
+      "route_gtfs_id": "3-019",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "West Maribyrnong - Flinders Street Station",
+      "route_number": "57",
+      "route_type": 1,
+      "route_id": 887,
+      "route_gtfs_id": "3-057",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Airport West - Flinders Street Station",
+      "route_number": "59",
+      "route_type": 1,
+      "route_id": 897,
+      "route_gtfs_id": "3-059",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     }
+    ],
+    "stop_latitude": -37.8179,
+    "stop_longitude": 144.964844,
+    "stop_sequence": 0,
+    "stop_id": 2722,
+    "stop_name": "Flinders Street Station/Elizabeth St #1 ",
+    "stop_landmark": "Flinders Street Station"
+   },
+   {
+    "stop_distance": 0,
+    "stop_suburb": "Melbourne City",
+    "route_type": 1,
+    "routes": [
+     {
+      "route_name": "Waterfront City Docklands -  Wattle Park",
+      "route_number": "70",
+      "route_type": 1,
+      "route_id": 940,
+      "route_gtfs_id": "3-070",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Vermont South - Central Pier Docklands",
+      "route_number": "75",
+      "route_type": 1,
+      "route_id": 958,
+      "route_gtfs_id": "3-075",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "City Circle (Free Tourist Tram)",
+      "route_number": "35",
+      "route_type": 1,
+      "route_id": 15834,
+      "route_gtfs_id": "3-035",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     }
+    ],
+    "stop_latitude": -37.8182335,
+    "stop_longitude": 144.96463,
+    "stop_sequence": 0,
+    "stop_id": 2095,
+    "stop_name": "Flinders Street Station/Flinders St #4 ",
+    "stop_landmark": "Flinders Street Station"
+   },
+   {
+    "stop_distance": 0,
+    "stop_suburb": "Melbourne City",
+    "route_type": 1,
+    "routes": [
+     {
+      "route_name": "Waterfront City Docklands -  Wattle Park",
+      "route_number": "70",
+      "route_type": 1,
+      "route_id": 940,
+      "route_gtfs_id": "3-070",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Vermont South - Central Pier Docklands",
+      "route_number": "75",
+      "route_type": 1,
+      "route_id": 958,
+      "route_gtfs_id": "3-075",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "City Circle (Free Tourist Tram)",
+      "route_number": "35",
+      "route_type": 1,
+      "route_id": 15834,
+      "route_gtfs_id": "3-035",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     }
+    ],
+    "stop_latitude": -37.8175621,
+    "stop_longitude": 144.967133,
+    "stop_sequence": 0,
+    "stop_id": 2096,
+    "stop_name": "Flinders Street Station/Flinders St #5 ",
+    "stop_landmark": "Flinders Street Station"
+   },
+   {
+    "stop_distance": 0,
+    "stop_suburb": "Melbourne City",
+    "route_type": 1,
+    "routes": [
+     {
+      "route_name": "East Coburg - South Melbourne Beach",
+      "route_number": "1",
+      "route_type": 1,
+      "route_id": 721,
+      "route_gtfs_id": "3-001",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Melbourne University - Kew",
+      "route_number": "16",
+      "route_type": 1,
+      "route_id": 724,
+      "route_gtfs_id": "3-016",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Melbourne University - East Brighton",
+      "route_number": "64",
+      "route_type": 1,
+      "route_id": 909,
+      "route_gtfs_id": "3-064",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Melbourne University - Carnegie",
+      "route_number": "67",
+      "route_type": 1,
+      "route_id": 913,
+      "route_gtfs_id": "3-067",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Melbourne University - Camberwell",
+      "route_number": "72",
+      "route_type": 1,
+      "route_id": 947,
+      "route_gtfs_id": "3-072",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Melbourne University - Malvern",
+      "route_number": "5",
+      "route_type": 1,
+      "route_id": 1083,
+      "route_gtfs_id": "3-005",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Moreland - Glen Iris",
+      "route_number": "6",
+      "route_type": 1,
+      "route_id": 11544,
+      "route_gtfs_id": "3-006",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Melbourne University - East Malvern",
+      "route_number": "3",
+      "route_type": 1,
+      "route_id": 15833,
+      "route_gtfs_id": "3-003",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     }
+    ],
+    "stop_latitude": -37.81806,
+    "stop_longitude": 144.967667,
+    "stop_sequence": 0,
+    "stop_id": 2204,
+    "stop_name": "Flinders Street Station/Swanston St #13 ",
+    "stop_landmark": ""
+   },
+   {
+    "stop_distance": 0,
+    "stop_suburb": "Melbourne City",
+    "route_type": 2,
+    "routes": [
+     {
+      "route_name": "City (Queen Victoria Market) - Gardenvale",
+      "route_number": "605",
+      "route_type": 2,
+      "route_id": 16077,
+      "route_gtfs_id": "4-605",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     }
+    ],
+    "stop_latitude": -37.81897,
+    "stop_longitude": 144.961792,
+    "stop_sequence": 0,
+    "stop_id": 18033,
+    "stop_name": "Market St/Flinders St ",
+    "stop_landmark": ""
+   },
+   {
+    "stop_distance": 0,
+    "stop_suburb": "Melbourne City",
+    "route_type": 1,
+    "routes": [
+     {
+      "route_name": "Waterfront City Docklands -  Wattle Park",
+      "route_number": "70",
+      "route_type": 1,
+      "route_id": 940,
+      "route_gtfs_id": "3-070",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Vermont South - Central Pier Docklands",
+      "route_number": "75",
+      "route_type": 1,
+      "route_id": 958,
+      "route_gtfs_id": "3-075",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "City Circle (Free Tourist Tram)",
+      "route_number": "35",
+      "route_type": 1,
+      "route_id": 15834,
+      "route_gtfs_id": "3-035",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     }
+    ],
+    "stop_latitude": -37.8190651,
+    "stop_longitude": 144.961792,
+    "stop_sequence": 0,
+    "stop_id": 2092,
+    "stop_name": "Market St/Flinders St #3 ",
+    "stop_landmark": ""
+   },
+   {
+    "stop_distance": 0,
+    "stop_suburb": "Melbourne City",
+    "route_type": 1,
+    "routes": [
+     {
+      "route_name": "Waterfront City Docklands -  Wattle Park",
+      "route_number": "70",
+      "route_type": 1,
+      "route_id": 940,
+      "route_gtfs_id": "3-070",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Vermont South - Central Pier Docklands",
+      "route_number": "75",
+      "route_type": 1,
+      "route_id": 958,
+      "route_gtfs_id": "3-075",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "City Circle (Free Tourist Tram)",
+      "route_number": "35",
+      "route_type": 1,
+      "route_id": 15834,
+      "route_gtfs_id": "3-035",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     }
+    ],
+    "stop_latitude": -37.8201065,
+    "stop_longitude": 144.958221,
+    "stop_sequence": 0,
+    "stop_id": 3317,
+    "stop_name": "Melbourne Aquarium/Flinders St #2 ",
+    "stop_landmark": "Melbourne Aquarium"
+   },
+   {
+    "stop_distance": 0,
+    "stop_suburb": "Melbourne City",
+    "route_type": 1,
+    "routes": [
+     {
+      "route_name": "Waterfront City Docklands -  Wattle Park",
+      "route_number": "70",
+      "route_type": 1,
+      "route_id": 940,
+      "route_gtfs_id": "3-070",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Vermont South - Central Pier Docklands",
+      "route_number": "75",
+      "route_type": 1,
+      "route_id": 958,
+      "route_gtfs_id": "3-075",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "City Circle (Free Tourist Tram)",
+      "route_number": "35",
+      "route_type": 1,
+      "route_id": 15834,
+      "route_gtfs_id": "3-035",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     }
+    ],
+    "stop_latitude": -37.81642,
+    "stop_longitude": 144.970856,
+    "stop_sequence": 0,
+    "stop_id": 2097,
+    "stop_name": "Russell St/Flinders St #6 ",
+    "stop_landmark": ""
+   },
+   {
+    "stop_distance": 0,
+    "stop_suburb": "Queenscliff",
+    "route_type": 2,
+    "routes": [
+     {
+      "route_name": "Geelong Station - Queenscliff via Ocean Grove & Leopold",
+      "route_number": "56",
+      "route_type": 2,
+      "route_id": 8654,
+      "route_gtfs_id": "4-G56",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     }
+    ],
+    "stop_latitude": -38.27013,
+    "stop_longitude": 144.646347,
+    "stop_sequence": 0,
+    "stop_id": 14818,
+    "stop_name": "Smith St/Flinders St ",
+    "stop_landmark": ""
+   },
+   {
+    "stop_distance": 0,
+    "stop_suburb": "Melbourne City",
+    "route_type": 1,
+    "routes": [
+     {
+      "route_name": "Waterfront City Docklands -  Wattle Park",
+      "route_number": "70",
+      "route_type": 1,
+      "route_id": 940,
+      "route_gtfs_id": "3-070",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "Vermont South - Central Pier Docklands",
+      "route_number": "75",
+      "route_type": 1,
+      "route_id": 958,
+      "route_gtfs_id": "3-075",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "City Circle (Free Tourist Tram)",
+      "route_number": "35",
+      "route_type": 1,
+      "route_id": 15834,
+      "route_gtfs_id": "3-035",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     }
+    ],
+    "stop_latitude": -37.82083,
+    "stop_longitude": 144.955841,
+    "stop_sequence": 0,
+    "stop_id": 3318,
+    "stop_name": "Spencer St/Flinders St #1 ",
+    "stop_landmark": ""
+   },
+   {
+    "stop_distance": 0,
+    "stop_suburb": "Melbourne City",
+    "route_type": 1,
+    "routes": [
+     {
+      "route_name": "Vermont South - Central Pier Docklands",
+      "route_number": "75",
+      "route_type": 1,
+      "route_id": 958,
+      "route_gtfs_id": "3-075",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     },
+     {
+      "route_name": "City Circle (Free Tourist Tram)",
+      "route_number": "35",
+      "route_type": 1,
+      "route_id": 15834,
+      "route_gtfs_id": "3-035",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     }
+    ],
+    "stop_latitude": -37.8155327,
+    "stop_longitude": 144.974167,
+    "stop_sequence": 0,
+    "stop_id": 2877,
+    "stop_name": "Spring St/Flinders St #8 ",
+    "stop_landmark": ""
+   },
+   {
+    "stop_distance": 0,
+    "stop_suburb": "Queenscliff",
+    "route_type": 2,
+    "routes": [
+     {
+      "route_name": "Geelong Station - Queenscliff via Ocean Grove & Leopold",
+      "route_number": "56",
+      "route_type": 2,
+      "route_id": 8654,
+      "route_gtfs_id": "4-G56",
+      "route_service_status": {
+       "description": "Good Service",
+       "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+      }
+     }
+    ],
+    "stop_latitude": -38.2708359,
+    "stop_longitude": 144.6508,
+    "stop_sequence": 0,
+    "stop_id": 14819,
+    "stop_name": "Swanston St/Flinders St ",
+    "stop_landmark": ""
+   }
+  ],
+  "routes": [
+   {
+    "route_name": "North Coburg - Flinders Street Station",
+    "route_number": "19",
+    "route_type": 1,
+    "route_id": 725,
+    "route_gtfs_id": "3-019",
+    "route_service_status": {
+     "description": "Good Service",
+     "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+    }
+   },
+   {
+    "route_name": "West Maribyrnong - Flinders Street Station",
+    "route_number": "57",
+    "route_type": 1,
+    "route_id": 887,
+    "route_gtfs_id": "3-057",
+    "route_service_status": {
+     "description": "Good Service",
+     "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+    }
+   },
+   {
+    "route_name": "Airport West - Flinders Street Station",
+    "route_number": "59",
+    "route_type": 1,
+    "route_id": 897,
+    "route_gtfs_id": "3-059",
+    "route_service_status": {
+     "description": "Good Service",
+     "timestamp": "2026-12-07T00:40:41.3696204+00:00"
+    }
+   }
+  ],
+  "outlets": [
+   {
+    "outlet_distance": 0,
+    "outlet_slid_spid": "818",
+    "outlet_name": "Corner Spencer and Flinders Streets",
+    "outlet_business": "7-Eleven Spencer St.",
+    "outlet_latitude": -37.8208,
+    "outlet_longitude": 144.9551,
+    "outlet_suburb": "Melbourne",
+    "outlet_postcode": 3000,
+    "outlet_business_hour_mon": null,
+    "outlet_business_hour_tue": null,
+    "outlet_business_hour_wed": null,
+    "outlet_business_hour_thur": null,
+    "outlet_business_hour_fri": null,
+    "outlet_business_hour_sat": null,
+    "outlet_business_hour_sun": null,
+    "outlet_notes": null
+   },
+   {
+    "outlet_distance": 0,
+    "outlet_slid_spid": "21234",
+    "outlet_name": "Flinders Street",
+    "outlet_business": "Flinders St King St",
+    "outlet_latitude": -37.8201,
+    "outlet_longitude": 144.9582,
+    "outlet_suburb": "Melbourne City",
+    "outlet_postcode": 3000,
+    "outlet_business_hour_mon": null,
+    "outlet_business_hour_tue": null,
+    "outlet_business_hour_wed": null,
+    "outlet_business_hour_thur": null,
+    "outlet_business_hour_fri": null,
+    "outlet_business_hour_sat": null,
+    "outlet_business_hour_sun": null,
+    "outlet_notes": null
+   },
+   {
+    "outlet_distance": 0,
+    "outlet_slid_spid": "21233",
+    "outlet_name": "Flinders Street",
+    "outlet_business": "Flinders St King St",
+    "outlet_latitude": -37.8203,
+    "outlet_longitude": 144.9578,
+    "outlet_suburb": "Melbourne City",
+    "outlet_postcode": 3000,
+    "outlet_business_hour_mon": null,
+    "outlet_business_hour_tue": null,
+    "outlet_business_hour_wed": null,
+    "outlet_business_hour_thur": null,
+    "outlet_business_hour_fri": null,
+    "outlet_business_hour_sat": null,
+    "outlet_business_hour_sun": null,
+    "outlet_notes": null
+   },
+   {
+    "outlet_distance": 0,
+    "outlet_slid_spid": "21232",
+    "outlet_name": "Flinders Street",
+    "outlet_business": "Flinders St Spencer St",
+    "outlet_latitude": -37.8211,
+    "outlet_longitude": 144.9554,
+    "outlet_suburb": "Melbourne City",
+    "outlet_postcode": 3000,
+    "outlet_business_hour_mon": null,
+    "outlet_business_hour_tue": null,
+    "outlet_business_hour_wed": null,
+    "outlet_business_hour_thur": null,
+    "outlet_business_hour_fri": null,
+    "outlet_business_hour_sat": null,
+    "outlet_business_hour_sun": null,
+    "outlet_notes": null
+   },
+   {
+    "outlet_distance": 0,
+    "outlet_slid_spid": "21231",
+    "outlet_name": "Flinders Street",
+    "outlet_business": "Flinders St Spencer St",
+    "outlet_latitude": -37.8208,
+    "outlet_longitude": 144.9558,
+    "outlet_suburb": "Melbourne City",
+    "outlet_postcode": 3000,
+    "outlet_business_hour_mon": null,
+    "outlet_business_hour_tue": null,
+    "outlet_business_hour_wed": null,
+    "outlet_business_hour_thur": null,
+    "outlet_business_hour_fri": null,
+    "outlet_business_hour_sat": null,
+    "outlet_business_hour_sun": null,
+    "outlet_notes": null
+   },
+   {
+    "outlet_distance": 0,
+    "outlet_slid_spid": "18090",
+    "outlet_name": "Flinders Street",
+    "outlet_business": "Flinders St Swanston St",
+    "outlet_latitude": -37.8176,
+    "outlet_longitude": 144.9671,
+    "outlet_suburb": "Melbourne City",
+    "outlet_postcode": 3000,
+    "outlet_business_hour_mon": null,
+    "outlet_business_hour_tue": null,
+    "outlet_business_hour_wed": null,
+    "outlet_business_hour_thur": null,
+    "outlet_business_hour_fri": null,
+    "outlet_business_hour_sat": null,
+    "outlet_business_hour_sun": null,
+    "outlet_notes": null
+   },
+   {
+    "outlet_distance": 0,
+    "outlet_slid_spid": "64404",
+    "outlet_name": "Flinders Street",
+    "outlet_business": "Flinders Street Station",
+    "outlet_latitude": -37.8183,
+    "outlet_longitude": 144.967,
+    "outlet_suburb": "Melbourne City",
+    "outlet_postcode": 3000,
+    "outlet_business_hour_mon": null,
+    "outlet_business_hour_tue": null,
+    "outlet_business_hour_wed": null,
+    "outlet_business_hour_thur": null,
+    "outlet_business_hour_fri": null,
+    "outlet_business_hour_sat": null,
+    "outlet_business_hour_sun": null,
+    "outlet_notes": null
+   },
+   {
+    "outlet_distance": 0,
+    "outlet_slid_spid": "1555",
+    "outlet_name": "Flinders Street Station",
+    "outlet_business": "Relay/Hub Convenience",
+    "outlet_latitude": -37.8181,
+    "outlet_longitude": 144.9674,
+    "outlet_suburb": "Melbourne",
+    "outlet_postcode": 3000,
+    "outlet_business_hour_mon": null,
+    "outlet_business_hour_tue": null,
+    "outlet_business_hour_wed": null,
+    "outlet_business_hour_thur": null,
+    "outlet_business_hour_fri": null,
+    "outlet_business_hour_sat": null,
+    "outlet_business_hour_sun": null,
+    "outlet_notes": null
+   }
+  ],
+  "status": {
+   "version": "3.0",
+   "health": 1
+  }
+ }
+}

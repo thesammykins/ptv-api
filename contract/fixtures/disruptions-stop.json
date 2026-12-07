@@ -1,0 +1,32 @@
+{
+ "request": {
+  "template": "/v3/disruptions/stop/{stop_id}",
+  "path": "/v3/disruptions/stop/1071",
+  "query": ""
+ },
+ "status": 200,
+ "definition": "V3.DisruptionsResponse",
+ "recorded_at": "2026-12-07T00:40:46.277Z",
+ "body": {
+  "disruptions": {
+   "general": [],
+   "metro_train": [],
+   "metro_tram": [],
+   "metro_bus": [],
+   "regional_train": [],
+   "regional_coach": [],
+   "regional_bus": [],
+   "school_bus": [],
+   "telebus": [],
+   "night_bus": [],
+   "ferry": [],
+   "interstate_train": [],
+   "skybus": [],
+   "taxi": []
+  },
+  "status": {
+   "version": "3.0",
+   "health": 1
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "request": {
+  "template": "/v3/runs/{run_ref}/route_type/{route_type}",
+  "path": "/v3/runs/149785/route_type/1",
+  "query": "expand=0"
+ },
+ "status": 200,
+ "definition": "V3.RunsResponse",
+ "recorded_at": "2026-12-07T00:40:52.777Z",
+ "body": {
+  "runs": [
+   {
+    "run_id": 149785,
+    "run_ref": "149785",
+    "route_id": 1041,
+    "route_type": 1,
+    "final_stop_id": 2284,
+    "destination_name": "Acland St #139 ",
+    "status": "scheduled",
+    "direction_id": 36,
+    "run_sequence": 0,
+    "express_stop_count": 0,
+    "vehicle_position": null,
+    "vehicle_descriptor": {
+     "operator": null,
+     "id": null,
+     "low_floor": null,
+     "air_conditioned": null,
+     "description": null,
+     "supplier": null,
+     "length": null
+    },
+    "geopath": [],
+    "interchange": null,
+    "run_note": null,
+    "externalService": null
+   }
+  ],
+  "status": {
+   "version": "3.0",
+   "health": 1
+  }
+ }
+}

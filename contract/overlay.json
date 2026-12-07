@@ -1,0 +1,336 @@
+{
+  "$comment": "Where the live Timetable API differs from contract/swagger-v3.json. scripts/generate-schemas.mjs applies this file; every entry names the fixture in contract/fixtures that shows it. Every field is nullable unless listed under required.",
+  "responses": {
+    "/v3/routes": {
+      "definition": "Live.RoutesResponse",
+      "evidence": "routes-list.json: the body has a routes array; Swagger declares V3.RouteResponse with a single route"
+    },
+    "/v3/runs/{run_ref}/route_type/{route_type}": {
+      "definition": "V3.RunsResponse",
+      "evidence": "runs-get-by-type.json: the body has a runs array; Swagger declares V3.RunResponse with a single run"
+    }
+  },
+  "definitions": {
+    "Live.RoutesResponse": {
+      "properties": {
+        "routes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/V3.RouteWithStatus"
+          }
+        },
+        "status": {
+          "$ref": "#/definitions/V3.Status"
+        }
+      }
+    }
+  },
+  "properties": {
+    "V3.DeparturesResponse": {
+      "routes": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/definitions/V3.RouteWithStatus"
+        },
+        "evidence": "departures-stop.json: Swagger types the map values as bare objects"
+      }
+    },
+    "V3.StoppingPattern": {
+      "routes": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/definitions/V3.RouteWithStatus"
+        },
+        "evidence": "pattern.json: Swagger types the map values as bare objects"
+      }
+    },
+    "V3.StopDetails": {
+      "stop_contact": {
+        "type": "object",
+        "evidence": "stops-get.json: undeclared field"
+      },
+      "stop_ticket": {
+        "$ref": "#/definitions/V3.StopTicket",
+        "evidence": "stops-get.json: undeclared field"
+      },
+      "operating_hours": {
+        "type": "string",
+        "evidence": "stops-get.json: undeclared field"
+      },
+      "mode_id": {
+        "type": "integer",
+        "evidence": "stops-get.json: undeclared field"
+      },
+      "point_id": {
+        "type": "integer",
+        "evidence": "stops-get.json: undeclared field"
+      },
+      "station_details_id": {
+        "type": "integer",
+        "evidence": "stops-get.json: undeclared field"
+      },
+      "flexible_stop_opening_hours": {
+        "type": "string",
+        "evidence": "stops-get.json: undeclared field"
+      }
+    },
+    "V3.StopLocation": {
+      "postcode": {
+        "type": "integer",
+        "evidence": "stops-get.json: undeclared field"
+      },
+      "municipality": {
+        "type": "string",
+        "evidence": "stops-get.json: undeclared field"
+      },
+      "municipality_id": {
+        "type": "integer",
+        "evidence": "stops-get.json: undeclared field"
+      },
+      "primary_stop_name": {
+        "type": "string",
+        "evidence": "stops-get.json: undeclared field"
+      },
+      "road_type_primary": {
+        "type": "string",
+        "evidence": "stops-get.json: undeclared field"
+      },
+      "second_stop_name": {
+        "type": "string",
+        "evidence": "stops-get.json: undeclared field"
+      },
+      "road_type_second": {
+        "type": "string",
+        "evidence": "stops-get.json: undeclared field"
+      },
+      "bay_nbr": {
+        "type": "integer",
+        "evidence": "stops-get.json: undeclared field"
+      },
+      "suburb": {
+        "type": "string",
+        "evidence": "stops-get.json: undeclared field"
+      }
+    },
+    "V3.StopAmenityDetails": {
+      "seat_type": {
+        "type": "string",
+        "evidence": "stops-get.json: undeclared field"
+      },
+      "pay_phone": {
+        "type": "boolean",
+        "evidence": "stops-get.json: undeclared field"
+      },
+      "indoor_waiting_area": {
+        "type": "boolean",
+        "evidence": "stops-get.json: undeclared field"
+      },
+      "sheltered_waiting_area": {
+        "type": "boolean",
+        "evidence": "stops-get.json: undeclared field"
+      },
+      "bicycle_rack": {
+        "type": "integer",
+        "evidence": "stops-get.json: undeclared field"
+      },
+      "bicycle_cage": {
+        "type": "boolean",
+        "evidence": "stops-get.json: undeclared field"
+      },
+      "bicycle_locker": {
+        "type": "integer",
+        "evidence": "stops-get.json: undeclared field"
+      },
+      "luggage_locker": {
+        "type": "integer",
+        "evidence": "stops-get.json: undeclared field"
+      },
+      "kiosk": {
+        "type": "boolean",
+        "evidence": "stops-get.json: undeclared field"
+      },
+      "seat": {
+        "type": "string",
+        "evidence": "stops-get.json: undeclared field"
+      },
+      "stairs": {
+        "type": "string",
+        "evidence": "stops-get.json: undeclared field"
+      },
+      "baby_change_facility": {
+        "type": "string",
+        "evidence": "stops-get.json: undeclared field"
+      },
+      "replacement_bus_stop_loc": {
+        "type": "string",
+        "evidence": "stops-get.json: undeclared field"
+      },
+      "parkiteer": {
+        "evidence": "stops-get.json: undeclared field, null in every fixture so its type is unknown"
+      },
+      "QTEM": {
+        "evidence": "stops-get.json: undeclared field, null in every fixture so its type is unknown"
+      },
+      "bike_storage": {
+        "evidence": "stops-get.json: undeclared field, null in every fixture so its type is unknown"
+      },
+      "PID": {
+        "evidence": "stops-get.json: undeclared field, null in every fixture so its type is unknown"
+      },
+      "ATM": {
+        "evidence": "stops-get.json: undeclared field, null in every fixture so its type is unknown"
+      },
+      "travellers_aid": {
+        "evidence": "stops-get.json: undeclared field, null in every fixture so its type is unknown"
+      },
+      "premium_stop": {
+        "evidence": "stops-get.json: undeclared field, null in every fixture so its type is unknown"
+      },
+      "PSOs": {
+        "evidence": "stops-get.json: undeclared field, null in every fixture so its type is unknown"
+      },
+      "melb_bike_share": {
+        "evidence": "stops-get.json: undeclared field, null in every fixture so its type is unknown"
+      },
+      "luggage_storage": {
+        "evidence": "stops-get.json: undeclared field, null in every fixture so its type is unknown"
+      },
+      "luggage_check_in": {
+        "evidence": "stops-get.json: undeclared field, null in every fixture so its type is unknown"
+      }
+    }
+  },
+  "required": {
+    "$comment": "Fields that every recorded fixture carries non-null. A missing or null value here throws invalid_response.",
+    "V3.DeparturesResponse": [
+      "departures"
+    ],
+    "V3.StoppingPattern": [
+      "departures"
+    ],
+    "V3.Departure": [
+      "stop_id",
+      "route_id",
+      "run_ref",
+      "direction_id",
+      "scheduled_departure_utc"
+    ],
+    "V3.PatternDeparture": [
+      "stop_id",
+      "route_id",
+      "run_ref",
+      "direction_id"
+    ],
+    "V3.DirectionsResponse": [
+      "directions"
+    ],
+    "V3.Direction": [
+      "direction_id",
+      "direction_name"
+    ],
+    "V3.DirectionWithDescription": [
+      "direction_id",
+      "direction_name"
+    ],
+    "V3.DisruptionsResponse": [
+      "disruptions"
+    ],
+    "V3.DisruptionResponse": [
+      "disruption"
+    ],
+    "V3.DisruptionModesResponse": [
+      "disruption_modes"
+    ],
+    "V3.Disruption": [
+      "disruption_id",
+      "title"
+    ],
+    "V3.DisruptionMode": [
+      "disruption_mode",
+      "disruption_mode_name"
+    ],
+    "V3.OutletResponse": [
+      "outlets"
+    ],
+    "V3.OutletGeolocationResponse": [
+      "outlets"
+    ],
+    "V3.RouteResponse": [
+      "route"
+    ],
+    "Live.RoutesResponse": [
+      "routes"
+    ],
+    "V3.RouteWithStatus": [
+      "route_id",
+      "route_type",
+      "route_name"
+    ],
+    "V3.ResultRoute": [
+      "route_id",
+      "route_type",
+      "route_name"
+    ],
+    "V3.RouteTypesResponse": [
+      "route_types"
+    ],
+    "V3.RouteType": [
+      "route_type",
+      "route_type_name"
+    ],
+    "V3.RunsResponse": [
+      "runs"
+    ],
+    "V3.Run": [
+      "run_ref",
+      "route_type"
+    ],
+    "V3.SearchResult": [
+      "stops",
+      "routes"
+    ],
+    "V3.StopResponse": [
+      "stop"
+    ],
+    "V3.StopsOnRouteResponse": [
+      "stops"
+    ],
+    "V3.StopsByDistanceResponse": [
+      "stops"
+    ],
+    "V3.StopDetails": [
+      "stop_id",
+      "stop_name"
+    ],
+    "V3.StopGeosearch": [
+      "stop_id",
+      "stop_name"
+    ],
+    "V3.StopOnRoute": [
+      "stop_id",
+      "stop_name"
+    ],
+    "V3.ResultStop": [
+      "stop_id",
+      "stop_name"
+    ],
+    "V3.StopModel": [
+      "stop_id",
+      "stop_name"
+    ]
+  },
+  "brands": {
+    "$comment": "Fields typed as branded IDs wherever they appear.",
+    "stop_id": "StopId",
+    "final_stop_id": "StopId",
+    "route_id": "RouteId",
+    "direction_id": "DirectionId",
+    "disruption_id": "DisruptionId",
+    "disruption_ids": "DisruptionId[]",
+    "run_ref": "RunRef",
+    "route_type": "RouteType"
+  },
+  "typeNames": {
+    "V3.RouteType": "RouteTypeInfo"
+  }
+}

@@ -1,0 +1,59 @@
+{
+ "request": {
+  "template": "/v3/departures/route_type/{route_type}/stop/{stop_id}/route/{route_id}",
+  "path": "/v3/departures/route_type/0/stop/1071/route/9",
+  "query": "max_results=2"
+ },
+ "status": 200,
+ "definition": "V3.DeparturesResponse",
+ "recorded_at": "2026-12-07T00:40:39.994Z",
+ "body": {
+  "departures": [
+   {
+    "stop_id": 1071,
+    "route_id": 9,
+    "run_id": 951233,
+    "run_ref": "951233",
+    "direction_id": 8,
+    "disruption_ids": [
+     375088,
+     323905
+    ],
+    "scheduled_departure_utc": "2026-12-07T00:41:00Z",
+    "estimated_departure_utc": "2026-12-07T00:40:49Z",
+    "at_platform": true,
+    "platform_number": "2",
+    "flags": "",
+    "departure_sequence": 0,
+    "departure_note": ""
+   },
+   {
+    "stop_id": 1071,
+    "route_id": 9,
+    "run_id": 951519,
+    "run_ref": "951519",
+    "direction_id": 8,
+    "disruption_ids": [
+     375088,
+     323905
+    ],
+    "scheduled_departure_utc": "2026-12-07T00:58:00Z",
+    "estimated_departure_utc": "2026-12-07T00:58:00Z",
+    "at_platform": false,
+    "platform_number": "3",
+    "flags": "",
+    "departure_sequence": 0,
+    "departure_note": ""
+   }
+  ],
+  "stops": {},
+  "routes": {},
+  "runs": {},
+  "directions": {},
+  "disruptions": {},
+  "status": {
+   "version": "3.0",
+   "health": 1
+  }
+ }
+}

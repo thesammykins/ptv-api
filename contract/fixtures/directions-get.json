@@ -1,0 +1,158 @@
+{
+ "request": {
+  "template": "/v3/directions/{direction_id}",
+  "path": "/v3/directions/1",
+  "query": ""
+ },
+ "status": 200,
+ "definition": "V3.DirectionsResponse",
+ "recorded_at": "2026-12-07T00:40:44.113Z",
+ "body": {
+  "directions": [
+   {
+    "route_direction_description": "Trains depart Alamein and run via Ashburton, Burwood, Hartwell, Willison, Riversdale, and Camberwell.   \r\nConnections to the city are available at Camberwell.  \r\nDuring weekday peak periods, trains continue from Camberwell via Auburn, Glenferrie, Hawthorn, Burnley, East   \r\nRichmond, and Richmond to Flinders Street. These trains run via the City Loop during morning peak periods.  \r\nAt other times, connections to the city are available from Camberwell. \r\n  \r\nCity stations: Parliament, Melbourne Central, Flagstaff, Southern Cross, and Flinders Street. \r\n \r\nExceptions and Special running conditions  \r\nNight Network services run approximately hourly overnight on Friday and Saturday nights.   \r\nTrains may not operate on their usual schedule during weekends, public holidays, or late at night. During these periods, some services are replaced by buses.",
+    "direction_id": 1,
+    "direction_name": "City",
+    "route_id": 1,
+    "route_type": 0
+   },
+   {
+    "route_direction_description": "Trains depart Belgrave and run via Tecoma, Upwey, Upper Ferntree Gully, Ferntree Gully, Boronia, Bayswater, Heathmont, Ringwood, Heatherdale, Mitcham, Nunawading, Blackburn, Laburnum, Box Hill, Union, Chatham, Canterbury, East Camberwell, Camberwell, Auburn, Glenferrie, Hawthorn, Burnley, East Richmond, Richmond and Flinders Street.\r\nMost services run direct to Flinders Street; weekday morning services run via the City Loop.\r\n\r\nCity stations: Parliament, Melbourne Central, Flagstaff, Southern Cross and Flinders Street.\r\nStopping patterns: Most services do not stop at East Richmond. Weekday express services stop at selected stations between Blackburn and Richmond. During these times, short services from Blackburn stop all stations to the city. Some services originate at Upper Ferntree Gully, Ringwood or Blackburn.\r\n\r\nExceptions and Special running conditions\r\nNight Network services run approximately hourly overnight on Friday and Saturday nights. Services run direct to and from Flinders Street and do not run via the City Loop.\r\nTrains may run to altered schedules or be replaced by buses during weekends, public holidays or late at night.",
+    "direction_id": 1,
+    "direction_name": "City",
+    "route_id": 2,
+    "route_type": 0
+   },
+   {
+    "route_direction_description": "Trains depart Craigieburn and run via Roxburgh Park, Coolaroo, Broadmeadows, Jacana, Glenroy, Oak Park, Pascoe Vale, Strathmore, Glenbervie, Essendon, Moonee Ponds, Ascot Vale, Newmarket, Kensington, North Melbourne and Southern Cross to Flinders Street.\r\n\r\nCity stations: Flagstaff, Melbourne Central, Parliament, Flinders Street and Southern Cross.\r\nStopping patterns: All services stop at all stations. Some services originate at Broadmeadows. Weekday morning and weekend services operate to Flinders Street via the City Loop. Weekday afternoon services operate to Flinders Street via Southern Cross.\r\n\r\nExceptions and Special running conditions\r\nNight Network trains run approximately hourly overnight on Friday and Saturday nights. Services run direct to and from Flinders Street and do not run via the City Loop. Most services do not stop at Southern Cross.\r\nTrains may run to altered schedules or be replaced by buses during weekends, public holidays or late at night.",
+    "direction_id": 1,
+    "direction_name": "City",
+    "route_id": 3,
+    "route_type": 0
+   },
+   {
+    "route_direction_description": "Trains depart Cranbourne stopping at Merinda Park, Lynbrook, Dandenong, Yarraman, Noble Park, Sandown Park, Springvale, Westall, Clayton, Huntingdale, Oakleigh, Hughesdale, Murrumbeena, Carnegie, Caulfield, Malvern, Anzac and Town Hall. Services continue past Town Hall to Sunbury.\r\n\r\nMetro Tunnel stations: Anzac, Town Hall, State Library, Parkville and Arden.\r\nAll trains to and from the city travel through the Metro Tunnel.\r\n\r\nStopping patterns: All trains run express between Malvern and Anzac. Some services originate from Westall or Dandenong.\r\n\r\nExceptions and Special running conditions\r\nNight Network run approximately hourly overnight on Friday and Saturday nights. These do not stop at Anzac, State Library, Parkville or Arden.\r\nTrains may run to altered schedules or be replaced by buses during weekends, public holidays or late at night.",
+    "direction_id": 1,
+    "direction_name": "City",
+    "route_id": 4,
+    "route_type": 0
+   },
+   {
+    "route_direction_description": "Trains depart Mernda, stopping at Hawkstowe, Middle Gorge, South Morang, Epping, Lalor, Thomastown, Keon Park, Ruthven, Reservoir, Regent, Preston, Bell, Thornbury, Croxton, Northcote, Merri, Rushall, Clifton Hill, Victoria Park, Collingwood, North Richmond, West Richmond, Jolimont and Flinders Street then via the city loop.\r\n\r\nStopping patterns: Most trains stop all stations. Some services may run express for part of the journey, particularly between Victoria Park and Jolimont.\r\n\r\nExceptions and Special running conditions\r\nNight Network services run approximately hourly overnight on Friday and Saturday nights. Services run direct to and from Flinders Street and do not run via the City Loop.\r\nTrains may run to altered schedules or be replaced by buses during weekends, public holidays or late at night.",
+    "direction_id": 1,
+    "direction_name": "City",
+    "route_id": 5,
+    "route_type": 0
+   },
+   {
+    "route_direction_description": "Trains depart Frankston and operate via Kananook, Seaford, Carrum, Bonbeach, Chelsea, Edithvale, Aspendale, Mordialloc, Parkdale, Mentone, Cheltenham, Southland, Highett, Moorabbin, Patterson, Bentleigh, McKinnon, Ormond, Glen Huntly, Caulfield, Malvern, Armadale, Toorak, Hawksburn, South Yarra, Richmond to Flinders Street.\r\nMost trains stop all stations; express services operate during weekday peaks.\r\n\r\nCity stations: Parliament, Melbourne Central, Flagstaff, Southern Cross and Flinders Street.\r\nCity Loop: Services to Flinders Street run from Parliament. Services from Flinders Street operate direct to Richmond.\r\n\r\nStopping patterns: During weekday peak periods, some selected express services run as follows:\r\nMorning peak (to city): Express from Cheltenham to Caulfield, then Malvern, South Yarra, Richmond and via the City Loop to Flinders Street.\r\nAfternoon peak (to Frankston): Depart Flinders Street, express to Caulfield, then express to Cheltenham, continuing all stations to Frankston.\r\n\r\nExact Stopping patterns may vary between peak periods and specific services, so passengers should check the timetable for individual train stopping arrangements.\r\n\r\nExceptions and Special running conditions\r\nNight Network services run approximately hourly overnight on Friday and Saturday nights. Services run direct to and from Flinders Street and do not run via the City Loop.\r\nTrains may run to altered schedules or be replaced by buses during weekends, public holidays or late at night.",
+    "direction_id": 1,
+    "direction_name": "City",
+    "route_id": 6,
+    "route_type": 0
+   },
+   {
+    "route_direction_description": "Trains depart Glen Waverley and run via, Syndal, Mount Waverley, Jordanville, Holmesglen, East Malvern, Darling, Glen Iris, Gardiner, Tooronga, Kooyong, Heyington, Burnley, East Richmond and Richmond to Flinders Street.\r\nAll services run direct to Flinders Street and then via city loop.\r\n\r\nStopping patterns: Most services stop at all stations. A limited number of services do not stop at East Richmond. A few services operate express between Richmond and Darling.\r\n\r\nExceptions and Special running conditions\r\nNight Network services run approximately hourly overnight on Friday and Saturday nights. Services run direct to and from Flinders Street and do not run via the City Loop.\r\nTrains may run to altered schedules or be replaced by buses during weekends, public holidays or late at night.",
+    "direction_id": 1,
+    "direction_name": "City",
+    "route_id": 7,
+    "route_type": 0
+   },
+   {
+    "route_direction_description": "Trains depart Hurstbridge, stopping at Wattle Glen, Diamond Creek, Eltham, Montmorency, Greensborough, Watsonia, Macleod, Rosanna, Heidelberg, Eaglemont, Ivanhoe, Darebin, Alphington, Fairfield, Dennis, Westgarth, Clifton Hill, Victoria Park, Collingwood, North Richmond, West Richmond, Jolimont and Flinders Street and via the city loop\r\n\r\nStopping patterns: Most trains stop all stations. Many peak services run express between Clifton Hill and Jolimont. Some peak services to and from Hurstbridge also run express between Heidelberg and Ivanhoe and Clifton Hill. Many services terminate at Eltham or Greensborough rather than running the full line.\r\n\r\nExceptions and Special running conditions\r\nNight Network services run approximately hourly overnight on Friday and Saturday nights. Services run direct to and from Flinders Street and do not run via the City Loop.\r\nTrains may run to altered schedules or be replaced by buses during weekends, public holidays or late at night.",
+    "direction_id": 1,
+    "direction_name": "City",
+    "route_id": 8,
+    "route_type": 0
+   },
+   {
+    "route_direction_description": "Trains depart Lilydale, stopping at Mooroolbark, Croydon, Ringwood East, Ringwood, Heatherdale, Mitcham, Nunawading, Blackburn, Laburnum, Box Hill, Union, Chatham, Canterbury, East Camberwell, Camberwell, Auburn, Glenferrie, Hawthorn, Burnley, East Richmond, Richmond and Flinders Street.\r\n\r\nCity stations: Parliament, Melbourne Central, Flagstaff, Southern Cross and Flinders Street.\r\n\r\nStopping patterns: Most services do not stop at East Richmond. Weekday express services stop at selected stations between Blackburn and Richmond. During these times, short services from Blackburn stop all stations to the city. Some trains originate at Mooroolbark, Ringwood or Blackburn.\r\n\r\nExceptions and Special running conditions\r\nNight Network services run approximately hourly overnight on Friday and Saturday nights. Services run direct to and from Flinders Street and do not run via the City Loop.\r\nTrains may run to altered schedules or be replaced by buses during weekends, public holidays or late at night.",
+    "direction_id": 1,
+    "direction_name": "City",
+    "route_id": 9,
+    "route_type": 0
+   },
+   {
+    "route_direction_description": "Trains depart East Pakenham stopping at Pakenham, Cardinia Road, Officer, Beaconsfield, Berwick, Narre Warren, Hallam, Dandenong, Yarraman, Noble Park, Sandown Park, Springvale, Westall, Clayton, Huntingdale, Oakleigh, Hughesdale, Murrumbeena, Carnegie, Caulfield, Malvern, Anzac and Town Hall. Services continue past Town Hall to Sunbury.\r\n\r\nMetro Tunnel stations: Anzac, Town Hall, State Library, Parkville and Arden. All trains travel through the Metro Tunnel.\r\n\r\nStopping patterns: All services run express between Anzac and Malvern. During weekday peak periods trains do not stop at Westall or Yarraman. Some short-run services operate between Town Hall and Westall or Dandenong.\r\n\r\nExceptions and Special running conditions\r\nNight Network services run approximately hourly overnight on Friday and Saturday nights. Services run direct to and from Flinders Street and do not run via the City Loop.\r\nTrains may run to altered schedules or be replaced by buses during weekends, public holidays or late at night.",
+    "direction_id": 1,
+    "direction_name": "City",
+    "route_id": 11,
+    "route_type": 0
+   },
+   {
+    "route_direction_description": "Trains depart Sandringham, stopping at Hampton, Brighton Beach, Middle Brighton, North Brighton, Gardenvale, Elsternwick, Ripponlea, Balaclava, Windsor, Prahran, South Yarra, Richmond and Flinders Street. Most services continue past Flinders Street to Werribee, Laverton or Williamstown.\r\n\r\nStopping patterns: All trains stop at all stations.\r\n\r\nExceptions and Special running conditions\r\nNight Network trains run approximately hourly overnight on Friday and Saturday nights.\r\nTrains may run to altered schedules or be replaced by buses during weekends, public holidays or late at night.",
+    "direction_id": 1,
+    "direction_name": "City",
+    "route_id": 12,
+    "route_type": 0
+   },
+   {
+    "route_direction_description": "Trains depart Sunbury, stopping at Diggers Rest, Watergardens, Keilor Plains, St Albans, Ginifer, Albion, Sunshine, Tottenham, West Footscray, Middle Footscray, Footscray, Arden, Parkville, State Library and Town Hall. Services continue past Town Hall to Cranbourne or Pakenham.\r\n\r\nMetro Tunnel stations: Anzac town Hall, State Library, Parkville, Arden.\r\nAll services run via the metro tunnel.\r\n\r\nStopping patterns: Most trains stop all stations. Weekday peak services may operate express between Sunshine, West Footscray and Footscray. Many services terminate at Watergardens or West Footscray rather than running the full line.\r\n\r\nExceptions and Special running conditions\r\nNight Network run approximately hourly overnight on Friday and Saturday nights. Services do not stop at Anzac, State Library, Parkville or Arden.\r\nTrains may run to altered schedules or be replaced by buses during weekends, public holidays or late at night.",
+    "direction_id": 1,
+    "direction_name": "City",
+    "route_id": 14,
+    "route_type": 0
+   },
+   {
+    "route_direction_description": "Trains depart Upfield, stopping at Gowrie, Fawkner, Merlynston, Batman, Coburg, Moreland, Anstey, Brunswick, Jewell, Royal Park, Flemington Bridge, Macaulay, North Melbourne, Southern Cross and Flinders Street.\r\n\r\nCity stations: Flagstaff, Melbourne Central, Parliament, Flinders Street and Southern Cross.\r\n\r\nCity Loop: Weekday morning and weekend services operate to Flinders Street via the City Loop. Weekday afternoon services operate to Flinders Street via Southern Cross.\r\nStopping patterns: All services stop at all stations.\r\n\r\nExceptions and Special running conditions\r\nNight Network trains run approximately hourly overnight on Friday and Saturday nights. Services run direct to and from Flinders Street and do not run via the City Loop. Most services do not stop at Southern Cross.\r\nTrains may run to altered schedules or be replaced by buses during weekends, public holidays or late at night.",
+    "direction_id": 1,
+    "direction_name": "City",
+    "route_id": 15,
+    "route_type": 0
+   },
+   {
+    "route_direction_description": "To City from Werribee (Weekday daytime)  \r\nTrains depart Werribee, stopping at Hoppers Crossing, Williams Landing, Aircraft, Laverton, Newport, Footscray, North Melbourne, Southern Cross and Flinders Street.\r\n\r\nTo City from Laverton (Weekday daytime)\r\nTrains depart Laverton, stopping at Westona, Altona, Seaholme, Newport, Spotswood, Yarraville, Seddon, Footscray, South Kensington, North Melbourne, Southern Cross and Flinders Street. On weekdays, many services from Laverton continue past Flinders Street to Sandringham.\r\n\r\n\r\nWeekday evenings and weekends\r\nA combined service runs, stopping all stations to and from Werribee via Seaholme, Altona and Westona.\r\n\r\nExceptions and Special running conditions\r\nNight Network trains run approximately hourly overnight on Friday and Saturday nights. Most services do not stop at Southern Cross.\r\nTrains may run to altered schedules or be replaced by buses during weekends, public holidays or late at night.",
+    "direction_id": 1,
+    "direction_name": "City",
+    "route_id": 16,
+    "route_type": 0
+   },
+   {
+    "route_direction_description": "Trains depart Williamstown, stopping at Williamstown Beach, North Williamstown, Newport, Spotswood, Yarraville, Seddon, Footscray, South Kensington, North Melbourne, Southern Cross and Flinders Street. On weekdays, most services continue past Flinders Street to Sandringham. ON weekends, all services from Williamstown end at Flinders Street.\r\nDuring evenings, services run between Williamstown and Newport only. Connections to the city are available at Newport.\r\n\r\nStopping patterns: All services stop at all stations.\r\n\r\nExceptions and Special running conditions\r\nNight Network trains run approximately hourly overnight on Friday and Saturday nights. \r\nTrains may run to altered schedules or be replaced by buses during weekends, public holidays or late at night.",
+    "direction_id": 1,
+    "direction_name": "City",
+    "route_id": 17,
+    "route_type": 0
+   },
+   {
+    "route_direction_description": "Trains depart either Showgrounds or Flemington Racecourse only during special events at those locations. These   \r\noperate from Flemington Racecourse or Showgrounds via North Melbourne and Southern Cross to Flinders Street.  \r\n\r\nExceptions and Special running conditions  \r\nTrains on this line operate only during special events, including the Melbourne Royal Show and Spring Carnival race   \r\ndays.",
+    "direction_id": 1,
+    "direction_name": "City",
+    "route_id": 1482,
+    "route_type": 0
+   },
+   {
+    "route_direction_description": "Trams commence at Nicholson St near Bell St (East Coburg) and run via Nicholson St, Holmes St, Lygon St, Swanston St (City), St Kilda Rd, Southbank Bvd, Sturt St, Eastern Rd, Heather St, Park St, Montague St, Bridport St and Victoria Av to terminate near Beaconsfield Pde (Albert Park).",
+    "direction_id": 1,
+    "direction_name": "South Melbourne Beach",
+    "route_id": 721,
+    "route_type": 1
+   },
+   {
+    "route_direction_description": "Departs from Southern Cross Coach Terminal (Spencer Street) and travels directly to the Melbourne Airport Domestic & International Terminals.\r\nPLEASE NOTE: Special SkyBus fares apply for this service, see skybus.com.au for more info.\r\nTo see myki-only services, adjust transport modes in More journey options.",
+    "direction_id": 1,
+    "direction_name": "Melbourne Airport",
+    "route_id": 1123,
+    "route_type": 2
+   },
+   {
+    "route_direction_description": "Part of the Night Network. Buses operate overnight on Friday and Saturday nights only, including when a public holiday falls on a Friday, Saturday or Sunday.\r\n\r\nNight Network services operate from Dandenong Station to Ringwood Station only.\r\n\r\nPLEASE NOTE: SmartBus Route 901 is being diverted away from the shopping centre and train station after 7pm on Friday and Saturday nights (due to rock throwing in the Roxburgh Park area).\r\n\r\nRoute 901 is an orbital route departing from Frankston Station via Young St, Dandenong Rd, Wells Rd, Klauer St, Dandenong-Frankston Rd, Kirkham Rd, Hammond Rd, Cheltenham Rd, George St Bridge and Rudduck St to Dandenong Station. Then via Rudduck St, George St, Walker St, Langhorne Plaza, Lonsdale St, Clow St and Stud Rd to Stud Park and Knox City Shopping Centres; then via Boronia Rd, Wantirna Rd and Station St to Ringwood Station. From Ringwood Station and runs via Maroondah Hwy, Chapel St and Railway Rd to Blackburn Station, then via Station St, Maroondah Hwy, Whitehorse Rd/Maroondah Hwy, Surrey Rd and Blackburn Rd to The Pines Shopping Centre. Then via Reynolds Rd, Foote St, Williamsons Rd, Fitzsimons La, Main Rd and Para Rd to Greensborough Station, Main St, Diamond Creek Rd, Yan Yean Rd, Kurrak Rd, Gorge Rd and McDonalds Rd to South Morang Station. Then via McDonalds Rd and Davisson St to Epping Station. From Epping Station and runs via Cooper St to Epping Plaza Shopping Centre and Northern Hospital, then via Cooper St and Somerton Rd to Roxburgh Park Shopping Centre and Roxburgh Park Station. Then via Reservoir Dr, Pascoe Vale Rd and Coleraine St to Broadmeadows Shopping Centre, Pearcedale Pde and Tanderrum Way to Broadmeadows Station. Then via Dimboola Rd, Pearcedale Pde, Johnstone St and Broadmeadows Rd deviation to Mickleham Rd. Then via Mickleham Rd to Gladstone Park Shopping Centre and Tullamarine Fwy,Mercer Dr, Airport Dr and Grants Rd to Bay 16 at Melbourne Airport Bus Interchange near Terminal 4, Tullamarine.",
+    "direction_id": 1,
+    "direction_name": "Melbourne Airport",
+    "route_id": 7531,
+    "route_type": 2
+   },
+   {
+    "route_direction_description": "Departs from the terminus at Quest then travels via Fletcher Rd, Neapean Hwy, Bear St, Albert St, McDonalds St, Neapean Hwy, Balcombe Rd and Swanston St to Southland SC. Fom Southland SC operates via Nepean Hey, Bay St, New St, Rusden St, Neapean Hey, Queens Rd, Kingsway Entrance, Westgate Fwy, City link Tullamarine Fwy, Airport Dr, Centre Rd, Bonney Ct and Service Rd to Melbourne Airport T4.",
+    "direction_id": 1,
+    "direction_name": "Melbourne Airport",
+    "route_id": 13621,
+    "route_type": 2
+   }
+  ],
+  "status": {
+   "version": "3.0",
+   "health": 1
+  }
+ }
+}

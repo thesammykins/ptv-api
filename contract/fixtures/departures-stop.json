@@ -1,0 +1,2144 @@
+{
+ "request": {
+  "template": "/v3/departures/route_type/{route_type}/stop/{stop_id}",
+  "path": "/v3/departures/route_type/0/stop/1071",
+  "query": "max_results=3&expand=0"
+ },
+ "status": 200,
+ "definition": "V3.DeparturesResponse",
+ "recorded_at": "2026-12-07T00:40:39.004Z",
+ "body": {
+  "departures": [
+   {
+    "stop_id": 1071,
+    "route_id": 9,
+    "run_id": 951233,
+    "run_ref": "951233",
+    "direction_id": 8,
+    "disruption_ids": [
+     375088,
+     323905
+    ],
+    "scheduled_departure_utc": "2026-12-07T00:41:00Z",
+    "estimated_departure_utc": "2026-12-07T00:40:48Z",
+    "at_platform": true,
+    "platform_number": "2",
+    "flags": "",
+    "departure_sequence": 0,
+    "departure_note": ""
+   },
+   {
+    "stop_id": 1071,
+    "route_id": 12,
+    "run_id": 988077,
+    "run_ref": "988077",
+    "direction_id": 12,
+    "disruption_ids": [
+     375088,
+     369188
+    ],
+    "scheduled_departure_utc": "2026-12-07T00:42:00Z",
+    "estimated_departure_utc": "2026-12-07T00:42:00Z",
+    "at_platform": false,
+    "platform_number": "13",
+    "flags": "",
+    "departure_sequence": 0,
+    "departure_note": ""
+   },
+   {
+    "stop_id": 1071,
+    "route_id": 2,
+    "run_id": 951443,
+    "run_ref": "951443",
+    "direction_id": 2,
+    "disruption_ids": [
+     375088,
+     323905
+    ],
+    "scheduled_departure_utc": "2026-12-07T00:43:00Z",
+    "estimated_departure_utc": "2026-12-07T00:43:00Z",
+    "at_platform": false,
+    "platform_number": "3",
+    "flags": "",
+    "departure_sequence": 0,
+    "departure_note": ""
+   },
+   {
+    "stop_id": 1071,
+    "route_id": 15,
+    "run_id": 953045,
+    "run_ref": "953045",
+    "direction_id": 15,
+    "disruption_ids": [
+     375088,
+     374210
+    ],
+    "scheduled_departure_utc": "2026-12-07T00:46:00Z",
+    "estimated_departure_utc": "2026-12-07T00:46:00Z",
+    "at_platform": false,
+    "platform_number": "5",
+    "flags": "",
+    "departure_sequence": 0,
+    "departure_note": ""
+   },
+   {
+    "stop_id": 1071,
+    "route_id": 6,
+    "run_id": 952391,
+    "run_ref": "952391",
+    "direction_id": 5,
+    "disruption_ids": [
+     375088,
+     368912,
+     352201
+    ],
+    "scheduled_departure_utc": "2026-12-07T00:48:00Z",
+    "estimated_departure_utc": "2026-12-07T00:48:00Z",
+    "at_platform": false,
+    "platform_number": "6",
+    "flags": "",
+    "departure_sequence": 0,
+    "departure_note": ""
+   },
+   {
+    "stop_id": 1071,
+    "route_id": 7,
+    "run_id": 950069,
+    "run_ref": "950069",
+    "direction_id": 6,
+    "disruption_ids": [
+     375088,
+     374053,
+     323905
+    ],
+    "scheduled_departure_utc": "2026-12-07T00:48:00Z",
+    "estimated_departure_utc": "2026-12-07T00:48:00Z",
+    "at_platform": false,
+    "platform_number": "3",
+    "flags": "",
+    "departure_sequence": 0,
+    "departure_note": ""
+   },
+   {
+    "stop_id": 1071,
+    "route_id": 5,
+    "run_id": 949685,
+    "run_ref": "949685",
+    "direction_id": 9,
+    "disruption_ids": [
+     375088,
+     374562
+    ],
+    "scheduled_departure_utc": "2026-12-07T00:49:00Z",
+    "estimated_departure_utc": "2026-12-07T00:50:00Z",
+    "at_platform": false,
+    "platform_number": "1",
+    "flags": "",
+    "departure_sequence": 0,
+    "departure_note": ""
+   },
+   {
+    "stop_id": 1071,
+    "route_id": 17,
+    "run_id": 954343,
+    "run_ref": "954343",
+    "direction_id": 17,
+    "disruption_ids": [
+     375088,
+     371854
+    ],
+    "scheduled_departure_utc": "2026-12-07T00:50:00Z",
+    "estimated_departure_utc": "2026-12-07T00:51:00Z",
+    "at_platform": false,
+    "platform_number": "9",
+    "flags": "",
+    "departure_sequence": 0,
+    "departure_note": ""
+   },
+   {
+    "stop_id": 1071,
+    "route_id": 12,
+    "run_id": 988079,
+    "run_ref": "988079",
+    "direction_id": 12,
+    "disruption_ids": [
+     375088,
+     369188
+    ],
+    "scheduled_departure_utc": "2026-12-07T00:52:00Z",
+    "estimated_departure_utc": "2026-12-07T00:52:00Z",
+    "at_platform": false,
+    "platform_number": "13",
+    "flags": "",
+    "departure_sequence": 0,
+    "departure_note": ""
+   },
+   {
+    "stop_id": 1071,
+    "route_id": 16,
+    "run_id": 954459,
+    "run_ref": "954459",
+    "direction_id": 16,
+    "disruption_ids": [
+     375088,
+     371854
+    ],
+    "scheduled_departure_utc": "2026-12-07T00:55:00Z",
+    "estimated_departure_utc": "2026-12-07T00:55:00Z",
+    "at_platform": false,
+    "platform_number": "8",
+    "flags": "",
+    "departure_sequence": 0,
+    "departure_note": ""
+   },
+   {
+    "stop_id": 1071,
+    "route_id": 2,
+    "run_id": 951029,
+    "run_ref": "951029",
+    "direction_id": 2,
+    "disruption_ids": [
+     375088,
+     323905
+    ],
+    "scheduled_departure_utc": "2026-12-07T00:56:00Z",
+    "estimated_departure_utc": "2026-12-07T00:56:00Z",
+    "at_platform": false,
+    "platform_number": "2",
+    "flags": "",
+    "departure_sequence": 0,
+    "departure_note": ""
+   },
+   {
+    "stop_id": 1071,
+    "route_id": 3,
+    "run_id": 953277,
+    "run_ref": "953277",
+    "direction_id": 4,
+    "disruption_ids": [
+     375088,
+     367477
+    ],
+    "scheduled_departure_utc": "2026-12-07T00:56:00Z",
+    "estimated_departure_utc": "2026-12-07T00:56:00Z",
+    "at_platform": false,
+    "platform_number": "5",
+    "flags": "",
+    "departure_sequence": 0,
+    "departure_note": ""
+   },
+   {
+    "stop_id": 1071,
+    "route_id": 6,
+    "run_id": 952393,
+    "run_ref": "952393",
+    "direction_id": 5,
+    "disruption_ids": [
+     375088,
+     368912,
+     352201
+    ],
+    "scheduled_departure_utc": "2026-12-07T00:55:00Z",
+    "estimated_departure_utc": "2026-12-07T00:56:00Z",
+    "at_platform": false,
+    "platform_number": "6",
+    "flags": "",
+    "departure_sequence": 0,
+    "departure_note": ""
+   },
+   {
+    "stop_id": 1071,
+    "route_id": 9,
+    "run_id": 951519,
+    "run_ref": "951519",
+    "direction_id": 8,
+    "disruption_ids": [
+     375088,
+     323905
+    ],
+    "scheduled_departure_utc": "2026-12-07T00:58:00Z",
+    "estimated_departure_utc": "2026-12-07T00:58:00Z",
+    "at_platform": false,
+    "platform_number": "3",
+    "flags": "",
+    "departure_sequence": 0,
+    "departure_note": ""
+   },
+   {
+    "stop_id": 1071,
+    "route_id": 8,
+    "run_id": 949873,
+    "run_ref": "949873",
+    "direction_id": 7,
+    "disruption_ids": [
+     375088,
+     371858
+    ],
+    "scheduled_departure_utc": "2026-12-07T00:59:00Z",
+    "estimated_departure_utc": "2026-12-07T00:59:00Z",
+    "at_platform": false,
+    "platform_number": "1",
+    "flags": "",
+    "departure_sequence": 0,
+    "departure_note": ""
+   },
+   {
+    "stop_id": 1071,
+    "route_id": 16,
+    "run_id": 954245,
+    "run_ref": "954245",
+    "direction_id": 16,
+    "disruption_ids": [
+     375088,
+     371854
+    ],
+    "scheduled_departure_utc": "2026-12-07T01:00:00Z",
+    "estimated_departure_utc": "2026-12-07T01:00:00Z",
+    "at_platform": false,
+    "platform_number": "9",
+    "flags": "",
+    "departure_sequence": 0,
+    "departure_note": ""
+   },
+   {
+    "stop_id": 1071,
+    "route_id": 12,
+    "run_id": 988081,
+    "run_ref": "988081",
+    "direction_id": 12,
+    "disruption_ids": [
+     375088,
+     369188
+    ],
+    "scheduled_departure_utc": "2026-12-07T01:02:00Z",
+    "estimated_departure_utc": "2026-12-07T01:02:00Z",
+    "at_platform": false,
+    "platform_number": "13",
+    "flags": "",
+    "departure_sequence": 0,
+    "departure_note": ""
+   },
+   {
+    "stop_id": 1071,
+    "route_id": 7,
+    "run_id": 950071,
+    "run_ref": "950071",
+    "direction_id": 6,
+    "disruption_ids": [
+     375088,
+     374053,
+     323905
+    ],
+    "scheduled_departure_utc": "2026-12-07T01:03:00Z",
+    "estimated_departure_utc": "2026-12-07T01:05:00Z",
+    "at_platform": false,
+    "platform_number": "3",
+    "flags": "",
+    "departure_sequence": 0,
+    "departure_note": ""
+   },
+   {
+    "stop_id": 1071,
+    "route_id": 15,
+    "run_id": 953047,
+    "run_ref": "953047",
+    "direction_id": 15,
+    "disruption_ids": [
+     375088,
+     374210
+    ],
+    "scheduled_departure_utc": "2026-12-07T01:06:00Z",
+    "estimated_departure_utc": "2026-12-07T01:06:00Z",
+    "at_platform": false,
+    "platform_number": "5",
+    "flags": "",
+    "departure_sequence": 0,
+    "departure_note": ""
+   },
+   {
+    "stop_id": 1071,
+    "route_id": 6,
+    "run_id": 952395,
+    "run_ref": "952395",
+    "direction_id": 5,
+    "disruption_ids": [
+     375088,
+     368912,
+     352201
+    ],
+    "scheduled_departure_utc": "2026-12-07T01:08:00Z",
+    "estimated_departure_utc": "2026-12-07T01:08:00Z",
+    "at_platform": false,
+    "platform_number": "6",
+    "flags": "",
+    "departure_sequence": 0,
+    "departure_note": ""
+   }
+  ],
+  "stops": {
+   "1071": {
+    "stop_distance": 0,
+    "stop_suburb": "Melbourne City",
+    "stop_name": "Flinders Street",
+    "stop_id": 1071,
+    "route_type": 0,
+    "stop_latitude": -37.81831,
+    "stop_longitude": 144.966965,
+    "stop_landmark": "",
+    "stop_sequence": 0
+   }
+  },
+  "routes": {
+   "1": {
+    "route_type": 0,
+    "route_id": 1,
+    "route_name": "Alamein",
+    "route_number": "",
+    "route_gtfs_id": "2-ALM",
+    "geopath": []
+   },
+   "2": {
+    "route_type": 0,
+    "route_id": 2,
+    "route_name": "Belgrave",
+    "route_number": "",
+    "route_gtfs_id": "2-BEG",
+    "geopath": []
+   },
+   "3": {
+    "route_type": 0,
+    "route_id": 3,
+    "route_name": "Craigieburn",
+    "route_number": "",
+    "route_gtfs_id": "2-CGB",
+    "geopath": []
+   },
+   "5": {
+    "route_type": 0,
+    "route_id": 5,
+    "route_name": "Mernda",
+    "route_number": "",
+    "route_gtfs_id": "2-MDD",
+    "geopath": []
+   },
+   "6": {
+    "route_type": 0,
+    "route_id": 6,
+    "route_name": "Frankston",
+    "route_number": "",
+    "route_gtfs_id": "2-FKN",
+    "geopath": []
+   },
+   "7": {
+    "route_type": 0,
+    "route_id": 7,
+    "route_name": "Glen Waverley",
+    "route_number": "",
+    "route_gtfs_id": "2-GWY",
+    "geopath": []
+   },
+   "8": {
+    "route_type": 0,
+    "route_id": 8,
+    "route_name": "Hurstbridge",
+    "route_number": "",
+    "route_gtfs_id": "2-HBE",
+    "geopath": []
+   },
+   "9": {
+    "route_type": 0,
+    "route_id": 9,
+    "route_name": "Lilydale",
+    "route_number": "",
+    "route_gtfs_id": "2-LIL",
+    "geopath": []
+   },
+   "12": {
+    "route_type": 0,
+    "route_id": 12,
+    "route_name": "Sandringham",
+    "route_number": "",
+    "route_gtfs_id": "2-SHM",
+    "geopath": []
+   },
+   "15": {
+    "route_type": 0,
+    "route_id": 15,
+    "route_name": "Upfield",
+    "route_number": "",
+    "route_gtfs_id": "2-UFD",
+    "geopath": []
+   },
+   "16": {
+    "route_type": 0,
+    "route_id": 16,
+    "route_name": "Werribee",
+    "route_number": "",
+    "route_gtfs_id": "2-WER",
+    "geopath": []
+   },
+   "17": {
+    "route_type": 0,
+    "route_id": 17,
+    "route_name": "Williamstown",
+    "route_number": "",
+    "route_gtfs_id": "2-WIL",
+    "geopath": []
+   }
+  },
+  "runs": {
+   "949685": {
+    "run_id": 949685,
+    "run_ref": "949685",
+    "route_id": 5,
+    "route_type": 0,
+    "final_stop_id": 1228,
+    "destination_name": "Mernda",
+    "status": "scheduled",
+    "direction_id": 9,
+    "run_sequence": 0,
+    "express_stop_count": 0,
+    "vehicle_position": {
+     "latitude": -37.779221861925365,
+     "longitude": 145.00279369175104,
+     "easting": 324117.26371070824,
+     "northing": 5816801.9269313365,
+     "direction": "Inbound",
+     "bearing": 268.55814533760366,
+     "supplier": "CIS - Metro Trains Melbourne",
+     "datetime_utc": "2026-12-07T11:33:18",
+     "expiry_time": "2026-12-07T11:34:56"
+    },
+    "vehicle_descriptor": {
+     "operator": "Metro Trains Melbourne",
+     "id": "1434T-1440T-267M-268M-279M-280M",
+     "low_floor": null,
+     "air_conditioned": null,
+     "description": "6 Car Xtrapolis",
+     "supplier": "CIS - Metro Trains Melbourne",
+     "length": "142"
+    },
+    "geopath": [],
+    "interchange": {
+     "feeder": {
+      "run_ref": "949276",
+      "route_id": 8,
+      "stop_id": 1155,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Parliament"
+     },
+     "distributor": {
+      "run_ref": "949088",
+      "route_id": 5,
+      "stop_id": 1155,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Parliament"
+     }
+    },
+    "run_note": "",
+    "externalService": 7
+   },
+   "949687": {
+    "run_id": 949687,
+    "run_ref": "949687",
+    "route_id": 5,
+    "route_type": 0,
+    "final_stop_id": 1228,
+    "destination_name": "Mernda",
+    "status": "scheduled",
+    "direction_id": 9,
+    "run_sequence": 0,
+    "express_stop_count": 0,
+    "vehicle_position": {
+     "latitude": -37.71837447860101,
+     "longitude": 145.07615027521558,
+     "easting": 330439.14452679147,
+     "northing": 5823689.229931459,
+     "direction": "Inbound",
+     "bearing": 227.92947195361924,
+     "supplier": "CIS - Metro Trains Melbourne",
+     "datetime_utc": "2026-12-07T11:34:18",
+     "expiry_time": "2026-12-07T11:34:53"
+    },
+    "vehicle_descriptor": {
+     "operator": "Metro Trains Melbourne",
+     "id": "1402T-1654T-203M-204M-907M-908M",
+     "low_floor": null,
+     "air_conditioned": null,
+     "description": "6 Car Xtrapolis",
+     "supplier": "CIS - Metro Trains Melbourne",
+     "length": "142"
+    },
+    "geopath": [],
+    "interchange": {
+     "feeder": {
+      "run_ref": "949278",
+      "route_id": 8,
+      "stop_id": 1155,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Parliament"
+     },
+     "distributor": {
+      "run_ref": "949090",
+      "route_id": 5,
+      "stop_id": 1155,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Parliament"
+     }
+    },
+    "run_note": "",
+    "externalService": 7
+   },
+   "949689": {
+    "run_id": 949689,
+    "run_ref": "949689",
+    "route_id": 5,
+    "route_type": 0,
+    "final_stop_id": 1228,
+    "destination_name": "Mernda",
+    "status": "scheduled",
+    "direction_id": 9,
+    "run_sequence": 0,
+    "express_stop_count": 0,
+    "vehicle_position": {
+     "latitude": -37.673977716188716,
+     "longitude": 145.15696239207458,
+     "easting": 337465.32594103133,
+     "northing": 5828758.839512115,
+     "direction": "Inbound",
+     "bearing": 237.32332079508973,
+     "supplier": "CIS - Metro Trains Melbourne",
+     "datetime_utc": "2026-12-07T11:34:27",
+     "expiry_time": "2026-12-07T11:35:02"
+    },
+    "vehicle_descriptor": {
+     "operator": "Metro Trains Melbourne",
+     "id": "1329T-1380T-159M-160M-57M-58M",
+     "low_floor": null,
+     "air_conditioned": null,
+     "description": "6 Car Xtrapolis",
+     "supplier": "CIS - Metro Trains Melbourne",
+     "length": "142"
+    },
+    "geopath": [],
+    "interchange": {
+     "feeder": {
+      "run_ref": "949280",
+      "route_id": 8,
+      "stop_id": 1155,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Parliament"
+     },
+     "distributor": {
+      "run_ref": "949092",
+      "route_id": 5,
+      "stop_id": 1155,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Parliament"
+     }
+    },
+    "run_note": "",
+    "externalService": 7
+   },
+   "949873": {
+    "run_id": 949873,
+    "run_ref": "949873",
+    "route_id": 8,
+    "route_type": 0,
+    "final_stop_id": 1100,
+    "destination_name": "Hurstbridge",
+    "status": "scheduled",
+    "direction_id": 7,
+    "run_sequence": 0,
+    "express_stop_count": 0,
+    "vehicle_position": {
+     "latitude": -37.74070935646088,
+     "longitude": 145.00023295389693,
+     "easting": 323800.3566088471,
+     "northing": 5821070.630582963,
+     "direction": "Inbound",
+     "bearing": 188.8086562277162,
+     "supplier": "CIS - Metro Trains Melbourne",
+     "datetime_utc": "2026-12-07T11:33:53",
+     "expiry_time": "2026-12-07T11:35:00"
+    },
+    "vehicle_descriptor": {
+     "operator": "Metro Trains Melbourne",
+     "id": "119M-120M-1360T-1671T-941M-942M",
+     "low_floor": null,
+     "air_conditioned": null,
+     "description": "6 Car Xtrapolis",
+     "supplier": "CIS - Metro Trains Melbourne",
+     "length": "142"
+    },
+    "geopath": [],
+    "interchange": {
+     "feeder": {
+      "run_ref": "949076",
+      "route_id": 5,
+      "stop_id": 1155,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Parliament"
+     },
+     "distributor": {
+      "run_ref": "949292",
+      "route_id": 8,
+      "stop_id": 1155,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Parliament"
+     }
+    },
+    "run_note": "",
+    "externalService": 7
+   },
+   "949875": {
+    "run_id": 949875,
+    "run_ref": "949875",
+    "route_id": 8,
+    "route_type": 0,
+    "final_stop_id": 1062,
+    "destination_name": "Eltham",
+    "status": "scheduled",
+    "direction_id": 7,
+    "run_sequence": 0,
+    "express_stop_count": 0,
+    "vehicle_position": {
+     "latitude": -37.65066258543794,
+     "longitude": 145.05513934208278,
+     "easting": 328431.1714662862,
+     "northing": 5831164.439037081,
+     "direction": "Inbound",
+     "bearing": 260.03977216674434,
+     "supplier": "CIS - Metro Trains Melbourne",
+     "datetime_utc": "2026-12-07T11:34:23",
+     "expiry_time": "2026-12-07T11:34:59"
+    },
+    "vehicle_descriptor": {
+     "operator": "Metro Trains Melbourne",
+     "id": "1640T-1682T-879M-880M-963M-964M",
+     "low_floor": null,
+     "air_conditioned": null,
+     "description": "6 Car Xtrapolis",
+     "supplier": "CIS - Metro Trains Melbourne",
+     "length": "142"
+    },
+    "geopath": [],
+    "interchange": {
+     "feeder": {
+      "run_ref": "949078",
+      "route_id": 5,
+      "stop_id": 1155,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Parliament"
+     },
+     "distributor": {
+      "run_ref": "949290",
+      "route_id": 8,
+      "stop_id": 1155,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Parliament"
+     }
+    },
+    "run_note": "",
+    "externalService": 7
+   },
+   "949877": {
+    "run_id": 949877,
+    "run_ref": "949877",
+    "route_id": 8,
+    "route_type": 0,
+    "final_stop_id": 1100,
+    "destination_name": "Hurstbridge",
+    "status": "scheduled",
+    "direction_id": 7,
+    "run_sequence": 0,
+    "express_stop_count": 0,
+    "vehicle_position": {
+     "latitude": -37.81796478595918,
+     "longitude": 144.96682493890975,
+     "easting": 321042.90625,
+     "northing": 5812434.5,
+     "direction": "Clockwise",
+     "bearing": 248.80326029812548,
+     "supplier": "CIS - Metro Trains Melbourne",
+     "datetime_utc": "2026-12-07T11:36:09",
+     "expiry_time": "2026-12-07T11:36:46"
+    },
+    "vehicle_descriptor": {
+     "operator": "Metro Trains Melbourne",
+     "id": "1327T-1439T-277M-278M-53M-54M",
+     "low_floor": null,
+     "air_conditioned": null,
+     "description": "6 Car Xtrapolis",
+     "supplier": "CIS - Metro Trains Melbourne",
+     "length": "142"
+    },
+    "geopath": [],
+    "interchange": {
+     "feeder": {
+      "run_ref": "949080",
+      "route_id": 5,
+      "stop_id": 1155,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Parliament"
+     },
+     "distributor": {
+      "run_ref": "949296",
+      "route_id": 8,
+      "stop_id": 1155,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Parliament"
+     }
+    },
+    "run_note": "",
+    "externalService": 7
+   },
+   "950069": {
+    "run_id": 950069,
+    "run_ref": "950069",
+    "route_id": 7,
+    "route_type": 0,
+    "final_stop_id": 1078,
+    "destination_name": "Glen Waverley",
+    "status": "scheduled",
+    "direction_id": 6,
+    "run_sequence": 0,
+    "express_stop_count": 0,
+    "vehicle_position": {
+     "latitude": -37.810156191967096,
+     "longitude": 144.96161815211417,
+     "easting": 320565.65625,
+     "northing": 5813291,
+     "direction": "Inbound",
+     "bearing": 248.67315445164056,
+     "supplier": "CIS - Metro Trains Melbourne",
+     "datetime_utc": "2026-12-07T11:40:17",
+     "expiry_time": "2026-12-07T11:40:51"
+    },
+    "vehicle_descriptor": {
+     "operator": "Metro Trains Melbourne",
+     "id": "1311T-1317T-21M-22M-33M-34M",
+     "low_floor": null,
+     "air_conditioned": null,
+     "description": "6 Car Xtrapolis",
+     "supplier": "CIS - Metro Trains Melbourne",
+     "length": "142"
+    },
+    "geopath": [],
+    "interchange": {
+     "feeder": {
+      "run_ref": "951932",
+      "route_id": 2,
+      "stop_id": 1071,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Flinders Street"
+     },
+     "distributor": {
+      "run_ref": "950072",
+      "route_id": 7,
+      "stop_id": 1155,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Parliament"
+     }
+    },
+    "run_note": "",
+    "externalService": 7
+   },
+   "950071": {
+    "run_id": 950071,
+    "run_ref": "950071",
+    "route_id": 7,
+    "route_type": 0,
+    "final_stop_id": 1078,
+    "destination_name": "Glen Waverley",
+    "status": "scheduled",
+    "direction_id": 6,
+    "run_sequence": 0,
+    "express_stop_count": 0,
+    "vehicle_position": {
+     "latitude": -37.822646775928995,
+     "longitude": 145.04650432125192,
+     "easting": 328067.7292937999,
+     "northing": 5812064.645128884,
+     "direction": "Inbound",
+     "bearing": -82.58670106323778,
+     "supplier": "CIS - Metro Trains Melbourne",
+     "datetime_utc": "2026-12-07T11:40:04",
+     "expiry_time": "2026-12-07T11:40:40"
+    },
+    "vehicle_descriptor": {
+     "operator": "Metro Trains Melbourne",
+     "id": "1320T-1686T-39M-40M-971M-972M",
+     "low_floor": null,
+     "air_conditioned": null,
+     "description": "6 Car Xtrapolis",
+     "supplier": "CIS - Metro Trains Melbourne",
+     "length": "142"
+    },
+    "geopath": [],
+    "interchange": {
+     "feeder": {
+      "run_ref": "951934",
+      "route_id": 2,
+      "stop_id": 1071,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Flinders Street"
+     },
+     "distributor": {
+      "run_ref": "950074",
+      "route_id": 7,
+      "stop_id": 1155,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Parliament"
+     }
+    },
+    "run_note": "",
+    "externalService": 7
+   },
+   "950073": {
+    "run_id": 950073,
+    "run_ref": "950073",
+    "route_id": 7,
+    "route_type": 0,
+    "final_stop_id": 1078,
+    "destination_name": "Glen Waverley",
+    "status": "scheduled",
+    "direction_id": 6,
+    "run_sequence": 0,
+    "express_stop_count": 0,
+    "vehicle_position": {
+     "latitude": -37.82121338783458,
+     "longitude": 145.1398834441975,
+     "easting": 336283.84375,
+     "northing": 5812391.5,
+     "direction": "Inbound",
+     "bearing": 239.98163257239094,
+     "supplier": "CIS - Metro Trains Melbourne",
+     "datetime_utc": "2026-12-07T11:40:22",
+     "expiry_time": "2026-12-07T11:40:57"
+    },
+    "vehicle_descriptor": {
+     "operator": "Metro Trains Melbourne",
+     "id": "1379T-1419T-157M-158M-237M-238M",
+     "low_floor": null,
+     "air_conditioned": null,
+     "description": "6 Car Xtrapolis",
+     "supplier": "CIS - Metro Trains Melbourne",
+     "length": "142"
+    },
+    "geopath": [],
+    "interchange": {
+     "feeder": {
+      "run_ref": "951936",
+      "route_id": 2,
+      "stop_id": 1071,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Flinders Street"
+     },
+     "distributor": {
+      "run_ref": "950076",
+      "route_id": 7,
+      "stop_id": 1155,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Parliament"
+     }
+    },
+    "run_note": "",
+    "externalService": 7
+   },
+   "950801": {
+    "run_id": 950801,
+    "run_ref": "950801",
+    "route_id": 1,
+    "route_type": 0,
+    "final_stop_id": 1002,
+    "destination_name": "Alamein",
+    "status": "scheduled",
+    "direction_id": 0,
+    "run_sequence": 0,
+    "express_stop_count": 0,
+    "vehicle_position": null,
+    "vehicle_descriptor": null,
+    "geopath": [],
+    "interchange": {
+     "feeder": {
+      "run_ref": "951004",
+      "route_id": 2,
+      "stop_id": 1155,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Parliament"
+     },
+     "distributor": {
+      "run_ref": "950212",
+      "route_id": 1,
+      "stop_id": 1155,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Parliament"
+     }
+    },
+    "run_note": "",
+    "externalService": null
+   },
+   "950803": {
+    "run_id": 950803,
+    "run_ref": "950803",
+    "route_id": 1,
+    "route_type": 0,
+    "final_stop_id": 1002,
+    "destination_name": "Alamein",
+    "status": "scheduled",
+    "direction_id": 0,
+    "run_sequence": 0,
+    "express_stop_count": 0,
+    "vehicle_position": null,
+    "vehicle_descriptor": null,
+    "geopath": [],
+    "interchange": {
+     "feeder": {
+      "run_ref": "951206",
+      "route_id": 9,
+      "stop_id": 1155,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Parliament"
+     },
+     "distributor": {
+      "run_ref": "950214",
+      "route_id": 1,
+      "stop_id": 1155,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Parliament"
+     }
+    },
+    "run_note": "",
+    "externalService": null
+   },
+   "950805": {
+    "run_id": 950805,
+    "run_ref": "950805",
+    "route_id": 1,
+    "route_type": 0,
+    "final_stop_id": 1002,
+    "destination_name": "Alamein",
+    "status": "scheduled",
+    "direction_id": 0,
+    "run_sequence": 0,
+    "express_stop_count": 0,
+    "vehicle_position": null,
+    "vehicle_descriptor": null,
+    "geopath": [],
+    "interchange": {
+     "feeder": {
+      "run_ref": "951006",
+      "route_id": 2,
+      "stop_id": 1155,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Parliament"
+     },
+     "distributor": {
+      "run_ref": "950218",
+      "route_id": 1,
+      "stop_id": 1155,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Parliament"
+     }
+    },
+    "run_note": "",
+    "externalService": null
+   },
+   "951029": {
+    "run_id": 951029,
+    "run_ref": "951029",
+    "route_id": 2,
+    "route_type": 0,
+    "final_stop_id": 1018,
+    "destination_name": "Belgrave",
+    "status": "scheduled",
+    "direction_id": 2,
+    "run_sequence": 0,
+    "express_stop_count": 9,
+    "vehicle_position": {
+     "latitude": -37.8239086394548,
+     "longitude": 144.99022109806555,
+     "easting": 323116.60726755945,
+     "northing": 5811819.50757721,
+     "direction": "Inbound",
+     "bearing": -71.27062530436248,
+     "supplier": "CIS - Metro Trains Melbourne",
+     "datetime_utc": "2026-12-07T11:39:37",
+     "expiry_time": "2026-12-07T11:40:44"
+    },
+    "vehicle_descriptor": {
+     "operator": "Metro Trains Melbourne",
+     "id": "111M-112M-1324T-1356T-47M-48M",
+     "low_floor": null,
+     "air_conditioned": null,
+     "description": "6 Car Xtrapolis",
+     "supplier": "CIS - Metro Trains Melbourne",
+     "length": "142"
+    },
+    "geopath": [],
+    "interchange": {
+     "feeder": {
+      "run_ref": "951642",
+      "route_id": 2,
+      "stop_id": 1071,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Flinders Street"
+     },
+     "distributor": {
+      "run_ref": "951004",
+      "route_id": 2,
+      "stop_id": 1155,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Parliament"
+     }
+    },
+    "run_note": "",
+    "externalService": 7
+   },
+   "951031": {
+    "run_id": 951031,
+    "run_ref": "951031",
+    "route_id": 2,
+    "route_type": 0,
+    "final_stop_id": 1018,
+    "destination_name": "Belgrave",
+    "status": "scheduled",
+    "direction_id": 2,
+    "run_sequence": 0,
+    "express_stop_count": 9,
+    "vehicle_position": {
+     "latitude": -37.814419001098464,
+     "longitude": 145.2344752104448,
+     "easting": 344595.664698182,
+     "northing": 5813307.009770544,
+     "direction": "Inbound",
+     "bearing": -83.53636304945466,
+     "supplier": "CIS - Metro Trains Melbourne",
+     "datetime_utc": "2026-12-07T11:40:19",
+     "expiry_time": "2026-12-07T11:40:53"
+    },
+    "vehicle_descriptor": {
+     "operator": "Metro Trains Melbourne",
+     "id": "1310T-1632T-19M-20M-863M-864M",
+     "low_floor": null,
+     "air_conditioned": null,
+     "description": "6 Car Xtrapolis",
+     "supplier": "CIS - Metro Trains Melbourne",
+     "length": "142"
+    },
+    "geopath": [],
+    "interchange": {
+     "feeder": {
+      "run_ref": "951644",
+      "route_id": 2,
+      "stop_id": 1071,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Flinders Street"
+     },
+     "distributor": {
+      "run_ref": "951006",
+      "route_id": 2,
+      "stop_id": 1155,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Parliament"
+     }
+    },
+    "run_note": "",
+    "externalService": 7
+   },
+   "951233": {
+    "run_id": 951233,
+    "run_ref": "951233",
+    "route_id": 9,
+    "route_type": 0,
+    "final_stop_id": 1115,
+    "destination_name": "Lilydale",
+    "status": "scheduled",
+    "direction_id": 8,
+    "run_sequence": 0,
+    "express_stop_count": 9,
+    "vehicle_position": {
+     "latitude": -37.81808469881694,
+     "longitude": 144.96664295079304,
+     "easting": 321027.1759071462,
+     "northing": 5812420.845003966,
+     "direction": "Anticlockwise",
+     "bearing": 68.96491748216428,
+     "supplier": "CIS - Metro Trains Melbourne",
+     "datetime_utc": "2026-12-07T11:38:38",
+     "expiry_time": "2026-12-07T11:40:47"
+    },
+    "vehicle_descriptor": {
+     "operator": "Metro Trains Melbourne",
+     "id": "1307T-13M-1431T-14M-261M-262M",
+     "low_floor": null,
+     "air_conditioned": null,
+     "description": "6 Car Xtrapolis",
+     "supplier": "CIS - Metro Trains Melbourne",
+     "length": "142"
+    },
+    "geopath": [],
+    "interchange": {
+     "feeder": {
+      "run_ref": "951842",
+      "route_id": 9,
+      "stop_id": 1071,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Flinders Street"
+     },
+     "distributor": {
+      "run_ref": "951204",
+      "route_id": 9,
+      "stop_id": 1155,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Parliament"
+     }
+    },
+    "run_note": "",
+    "externalService": 7
+   },
+   "951235": {
+    "run_id": 951235,
+    "run_ref": "951235",
+    "route_id": 9,
+    "route_type": 0,
+    "final_stop_id": 1115,
+    "destination_name": "Lilydale",
+    "status": "scheduled",
+    "direction_id": 8,
+    "run_sequence": 0,
+    "express_stop_count": 9,
+    "vehicle_position": {
+     "latitude": -37.81918426323244,
+     "longitude": 145.121293363667,
+     "easting": 334642.98303615995,
+     "northing": 5812583.909032961,
+     "direction": "Inbound",
+     "bearing": -81.3529391937075,
+     "supplier": "CIS - Metro Trains Melbourne",
+     "datetime_utc": "2026-12-07T11:39:50",
+     "expiry_time": "2026-12-07T11:40:56"
+    },
+    "vehicle_descriptor": {
+     "operator": "Metro Trains Melbourne",
+     "id": "1309T-1418T-17M-18M-235M-236M",
+     "low_floor": null,
+     "air_conditioned": null,
+     "description": "6 Car Xtrapolis",
+     "supplier": "CIS - Metro Trains Melbourne",
+     "length": "142"
+    },
+    "geopath": [],
+    "interchange": {
+     "feeder": {
+      "run_ref": "951844",
+      "route_id": 9,
+      "stop_id": 1071,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Flinders Street"
+     },
+     "distributor": {
+      "run_ref": "951206",
+      "route_id": 9,
+      "stop_id": 1155,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Parliament"
+     }
+    },
+    "run_note": "",
+    "externalService": 7
+   },
+   "951443": {
+    "run_id": 951443,
+    "run_ref": "951443",
+    "route_id": 2,
+    "route_type": 0,
+    "final_stop_id": 1023,
+    "destination_name": "Blackburn",
+    "status": "scheduled",
+    "direction_id": 2,
+    "run_sequence": 0,
+    "express_stop_count": 0,
+    "vehicle_position": {
+     "latitude": -37.81817506707824,
+     "longitude": 144.96674278420053,
+     "easting": 321036.1822960515,
+     "northing": 5812411.008493746,
+     "direction": "Anticlockwise",
+     "bearing": 68.73313569578517,
+     "supplier": "CIS - Metro Trains Melbourne",
+     "datetime_utc": "2026-12-07T11:37:32",
+     "expiry_time": "2026-12-07T11:40:35"
+    },
+    "vehicle_descriptor": {
+     "operator": "Metro Trains Melbourne",
+     "id": "1345T-1693T-89M-90M-985M-986M",
+     "low_floor": null,
+     "air_conditioned": null,
+     "description": "6 Car Xtrapolis",
+     "supplier": "CIS - Metro Trains Melbourne",
+     "length": "142"
+    },
+    "geopath": [],
+    "interchange": {
+     "feeder": {
+      "run_ref": "950060",
+      "route_id": 7,
+      "stop_id": 1071,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Flinders Street"
+     },
+     "distributor": {
+      "run_ref": "951400",
+      "route_id": 2,
+      "stop_id": 1071,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Flinders Street"
+     }
+    },
+    "run_note": "",
+    "externalService": 7
+   },
+   "951519": {
+    "run_id": 951519,
+    "run_ref": "951519",
+    "route_id": 9,
+    "route_type": 0,
+    "final_stop_id": 1163,
+    "destination_name": "Ringwood",
+    "status": "scheduled",
+    "direction_id": 8,
+    "run_sequence": 0,
+    "express_stop_count": 0,
+    "vehicle_position": {
+     "latitude": -37.85315447108787,
+     "longitude": 145.05174886482803,
+     "easting": 328600,
+     "northing": 5808689,
+     "direction": "Inbound",
+     "bearing": -68.29763238477166,
+     "supplier": "CIS - Metro Trains Melbourne",
+     "datetime_utc": "2026-12-07T11:34:10",
+     "expiry_time": "2026-12-07T11:34:45"
+    },
+    "vehicle_descriptor": {
+     "operator": "Metro Trains Melbourne",
+     "id": "1382T-1404T-163M-164M-207M-208M",
+     "low_floor": null,
+     "air_conditioned": null,
+     "description": "6 Car Xtrapolis",
+     "supplier": "CIS - Metro Trains Melbourne",
+     "length": "142"
+    },
+    "geopath": [],
+    "interchange": {
+     "feeder": {
+      "run_ref": "950062",
+      "route_id": 7,
+      "stop_id": 1071,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Flinders Street"
+     },
+     "distributor": null
+    },
+    "run_note": "",
+    "externalService": 7
+   },
+   "952391": {
+    "run_id": 952391,
+    "run_ref": "952391",
+    "route_id": 6,
+    "route_type": 0,
+    "final_stop_id": 1073,
+    "destination_name": "Frankston",
+    "status": "scheduled",
+    "direction_id": 5,
+    "run_sequence": 0,
+    "express_stop_count": 0,
+    "vehicle_position": {
+     "latitude": -38.124174371242255,
+     "longitude": 145.13426759668744,
+     "easting": 336463.3327111105,
+     "northing": 5778763.275782983,
+     "direction": "Inbound",
+     "bearing": 17.90554004930602,
+     "supplier": "CIS - Metro Trains Melbourne",
+     "datetime_utc": "2026-12-07T11:40:24",
+     "expiry_time": "2026-12-07T11:41:00"
+    },
+    "vehicle_descriptor": {
+     "operator": "Metro Trains Melbourne",
+     "id": "1302T-1430T-259M-260M-3M-4M",
+     "low_floor": null,
+     "air_conditioned": null,
+     "description": "6 Car Siemens",
+     "supplier": "CIS - Metro Trains Melbourne",
+     "length": "142"
+    },
+    "geopath": [],
+    "interchange": {
+     "feeder": {
+      "run_ref": "952874",
+      "route_id": 6,
+      "stop_id": 1071,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Flinders Street"
+     },
+     "distributor": {
+      "run_ref": "952906",
+      "route_id": 6,
+      "stop_id": 1071,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Flinders Street"
+     }
+    },
+    "run_note": "",
+    "externalService": 7
+   },
+   "952393": {
+    "run_id": 952393,
+    "run_ref": "952393",
+    "route_id": 6,
+    "route_type": 0,
+    "final_stop_id": 1073,
+    "destination_name": "Frankston",
+    "status": "scheduled",
+    "direction_id": 5,
+    "run_sequence": 0,
+    "express_stop_count": 0,
+    "vehicle_position": {
+     "latitude": -37.841638401067435,
+     "longitude": 144.99447488332615,
+     "easting": 323533.28332998557,
+     "northing": 5809860.157295565,
+     "direction": "Inbound",
+     "bearing": -68.733969479845,
+     "supplier": "CIS - Metro Trains Melbourne",
+     "datetime_utc": "2026-12-07T11:34:02",
+     "expiry_time": "2026-12-07T11:34:38"
+    },
+    "vehicle_descriptor": {
+     "operator": "Metro Trains Melbourne",
+     "id": "2544T-2561T-787M-788M-821M-822M",
+     "low_floor": null,
+     "air_conditioned": null,
+     "description": "6 Car Siemens",
+     "supplier": "CIS - Metro Trains Melbourne",
+     "length": "142"
+    },
+    "geopath": [],
+    "interchange": {
+     "feeder": {
+      "run_ref": "952876",
+      "route_id": 6,
+      "stop_id": 1071,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Flinders Street"
+     },
+     "distributor": {
+      "run_ref": "952908",
+      "route_id": 6,
+      "stop_id": 1071,
+      "advertised": false,
+      "direction_id": 1,
+      "destination_name": "Flinders Street"
+     }
+    },
+    "run_note": "",
+    "externalService": 7
+   }
+  },
+  "directions": {
+   "0": {
+    "direction_id": 0,
+    "direction_name": "Alamein",
+    "route_id": 1,
+    "route_type": 0
+   },
+   "2": {
+    "direction_id": 2,
+    "direction_name": "Belgrave",
+    "route_id": 2,
+    "route_type": 0
+   },
+   "4": {
+    "direction_id": 4,
+    "direction_name": "Craigieburn",
+    "route_id": 3,
+    "route_type": 0
+   },
+   "5": {
+    "direction_id": 5,
+    "direction_name": "Frankston",
+    "route_id": 6,
+    "route_type": 0
+   },
+   "6": {
+    "direction_id": 6,
+    "direction_name": "Glen Waverley",
+    "route_id": 7,
+    "route_type": 0
+   },
+   "7": {
+    "direction_id": 7,
+    "direction_name": "Hurstbridge",
+    "route_id": 8,
+    "route_type": 0
+   },
+   "8": {
+    "direction_id": 8,
+    "direction_name": "Lilydale",
+    "route_id": 9,
+    "route_type": 0
+   },
+   "9": {
+    "direction_id": 9,
+    "direction_name": "Mernda",
+    "route_id": 5,
+    "route_type": 0
+   },
+   "12": {
+    "direction_id": 12,
+    "direction_name": "Sandringham",
+    "route_id": 12,
+    "route_type": 0
+   },
+   "15": {
+    "direction_id": 15,
+    "direction_name": "Upfield",
+    "route_id": 15,
+    "route_type": 0
+   },
+   "16": {
+    "direction_id": 16,
+    "direction_name": "Werribee",
+    "route_id": 16,
+    "route_type": 0
+   },
+   "17": {
+    "direction_id": 17,
+    "direction_name": "Williamstown",
+    "route_id": 17,
+    "route_type": 0
+   }
+  },
+  "disruptions": {
+   "323905": {
+    "disruption_id": 323905,
+    "title": "Alamein, Belgrave, Glen Waverley and Lilydale line stations: Temporary car park closures and pedestrian access changes until further notice",
+    "url": "http://ptv.vic.gov.au/live-travel-updates/article/alamein-belgrave-glen-waverley-and-lilydale-line-stations-temporary-car-park-closures-and-pedestrian-access-changes-until-further-notice",
+    "description": "Stations on the Alamein, Belgrave, Glen Waverley and Lilydale lines will be affected by temporary car park closures, platform closures and changes to pedestrian access at select times, due to works as part of the Level Crossing Removal Project and other maintenance works.",
+    "disruption_status": "Current",
+    "disruption_type": "Planned Closure",
+    "published_on": "2024-10-29T04:29:05Z",
+    "last_updated": "2026-11-23T05:50:03Z",
+    "from_date": "2024-10-28T10:54:00Z",
+    "to_date": null,
+    "routes": [
+     {
+      "route_type": 0,
+      "route_id": 2,
+      "route_name": "Belgrave",
+      "route_number": "",
+      "route_gtfs_id": "2-BEG",
+      "direction": null
+     },
+     {
+      "route_type": 0,
+      "route_id": 9,
+      "route_name": "Lilydale",
+      "route_number": "",
+      "route_gtfs_id": "2-LIL",
+      "direction": null
+     },
+     {
+      "route_type": 0,
+      "route_id": 1,
+      "route_name": "Alamein",
+      "route_number": "",
+      "route_gtfs_id": "2-ALM",
+      "direction": null
+     },
+     {
+      "route_type": 0,
+      "route_id": 7,
+      "route_name": "Glen Waverley",
+      "route_number": "",
+      "route_gtfs_id": "2-GWY",
+      "direction": null
+     }
+    ],
+    "stops": [],
+    "colour": "#ffd500",
+    "display_on_board": false,
+    "display_status": false
+   },
+   "352201": {
+    "disruption_id": 352201,
+    "title": "Mordialloc Station: Major changes until further notice",
+    "url": "http://ptv.vic.gov.au/live-travel-updates/article/mordialloc-station-major-changes-until-further-notice-2",
+    "description": "From 8 December to 16 December, train replacement buses in both directions will temporarily depart from the SkyBus stop at Mordialloc Station. Please follow signage and staff directions when travelling.",
+    "disruption_status": "Current",
+    "disruption_type": "Planned Closure",
+    "published_on": "2026-01-05T05:08:23Z",
+    "last_updated": "2026-12-06T22:41:21Z",
+    "from_date": "2025-01-29T10:37:00Z",
+    "to_date": null,
+    "routes": [
+     {
+      "route_type": 0,
+      "route_id": 6,
+      "route_name": "Frankston",
+      "route_number": "",
+      "route_gtfs_id": "2-FKN",
+      "direction": null
+     }
+    ],
+    "stops": [],
+    "colour": "#ffd500",
+    "display_on_board": false,
+    "display_status": false
+   },
+   "365656": {
+    "disruption_id": 365656,
+    "title": "Mernda Station: Temporary pedestrian access changes from Monday 20 July to mid-August 2026",
+    "url": "http://ptv.vic.gov.au/live-travel-updates/article/mernda-station-temporary-pedestrian-access-changes-from-monday-6-july-to-late-july-2026",
+    "description": "Mernda Station will be affected by temporary pedestrian access changes from Monday 20 July to mid-August 2026, due to works.",
+    "disruption_status": "Current",
+    "disruption_type": "Station detour",
+    "published_on": "2026-07-01T08:48:37Z",
+    "last_updated": "2026-07-10T02:36:24Z",
+    "from_date": "2026-07-19T17:00:00Z",
+    "to_date": null,
+    "routes": [
+     {
+      "route_type": 0,
+      "route_id": 5,
+      "route_name": "Mernda",
+      "route_number": "",
+      "route_gtfs_id": "2-MDD",
+      "direction": null
+     }
+    ],
+    "stops": [
+     {
+      "stop_id": 1228,
+      "stop_name": "Mernda "
+     }
+    ],
+    "colour": "#ffbb00",
+    "display_on_board": false,
+    "display_status": false
+   },
+   "367477": {
+    "disruption_id": 367477,
+    "title": "Craigieburn Line stations: Temporary car park closures and pedestrian access changes until further notice",
+    "url": "http://ptv.vic.gov.au/live-travel-updates/article/craigieburn-line-stations-temporary-car-park-closures-and-pedestrian-access-changes-until-further-notice",
+    "description": "Stations on the Craigieburn line will be affected by temporary car park closures, platform closures and changes to pedestrian access at select times, due to works as part of project and other maintenance works.",
+    "disruption_status": "Current",
+    "disruption_type": "Planned Closure",
+    "published_on": "2026-08-02T11:09:47Z",
+    "last_updated": "2026-10-05T09:24:05Z",
+    "from_date": "2026-08-02T11:00:00Z",
+    "to_date": null,
+    "routes": [
+     {
+      "route_type": 0,
+      "route_id": 3,
+      "route_name": "Craigieburn",
+      "route_number": "",
+      "route_gtfs_id": "2-CGB",
+      "direction": null
+     }
+    ],
+    "stops": [],
+    "colour": "#ffd500",
+    "display_on_board": false,
+    "display_status": false
+   },
+   "368912": {
+    "disruption_id": 368912,
+    "title": "Frankston Line stations: Temporary car park closures and pedestrian access changes until further notice",
+    "url": "http://ptv.vic.gov.au/live-travel-updates/article/frankston-line-stations-temporary-car-park-closures-and-pedestrian-access-changes-until-further-notice",
+    "description": "Stations on the Frankston line will be affected by temporary car park closures, platform closures and changes to pedestrian access at select times, due to works as part of project and other maintenance works.",
+    "disruption_status": "Current",
+    "disruption_type": "Planned Closure",
+    "published_on": "2026-08-25T09:43:36Z",
+    "last_updated": "2026-12-02T07:54:28Z",
+    "from_date": "2026-08-25T09:13:00Z",
+    "to_date": null,
+    "routes": [
+     {
+      "route_type": 0,
+      "route_id": 6,
+      "route_name": "Frankston",
+      "route_number": "",
+      "route_gtfs_id": "2-FKN",
+      "direction": null
+     }
+    ],
+    "stops": [],
+    "colour": "#ffd500",
+    "display_on_board": false,
+    "display_status": false
+   },
+   "369188": {
+    "disruption_id": 369188,
+    "title": "Sandringham Line stations: Temporary car park closures and pedestrian access changes until further notice",
+    "url": "http://ptv.vic.gov.au/live-travel-updates/article/sandringham-line-stations-temporary-car-park-closures-and-pedestrian-access-changes-until-further-notice",
+    "description": "Stations on the Sandringham line will be affected by temporary car park closures, platform closures and changes to pedestrian access at select times, due to works as part of project and other maintenance works.",
+    "disruption_status": "Current",
+    "disruption_type": "Planned Closure",
+    "published_on": "2026-08-29T21:55:06Z",
+    "last_updated": "2026-10-13T21:20:51Z",
+    "from_date": "2026-08-29T21:47:00Z",
+    "to_date": null,
+    "routes": [
+     {
+      "route_type": 0,
+      "route_id": 12,
+      "route_name": "Sandringham",
+      "route_number": "",
+      "route_gtfs_id": "2-SHM",
+      "direction": null
+     }
+    ],
+    "stops": [],
+    "colour": "#ffd500",
+    "display_on_board": false,
+    "display_status": false
+   },
+   "371854": {
+    "disruption_id": 371854,
+    "title": "Werribee and Williamstown Line stations: Temporary car park closures and pedestrian access changes until further notice",
+    "url": "http://ptv.vic.gov.au/live-travel-updates/article/werribee-and-williamstown-line-stations-temporary-car-park-closures-and-pedestrian-access-changes-until-further-notice",
+    "description": "Stations on the Werribee and Williamstown line will be affected by temporary car park closures, platform closures and changes to pedestrian access at select times, due to works as part of project and other maintenance works.",
+    "disruption_status": "Current",
+    "disruption_type": "Planned Closure",
+    "published_on": "2026-10-05T08:44:46Z",
+    "last_updated": "2026-11-18T00:24:44Z",
+    "from_date": "2026-10-05T08:41:00Z",
+    "to_date": null,
+    "routes": [
+     {
+      "route_type": 0,
+      "route_id": 16,
+      "route_name": "Werribee",
+      "route_number": "",
+      "route_gtfs_id": "2-WER",
+      "direction": null
+     },
+     {
+      "route_type": 0,
+      "route_id": 17,
+      "route_name": "Williamstown",
+      "route_number": "",
+      "route_gtfs_id": "2-WIL",
+      "direction": null
+     }
+    ],
+    "stops": [],
+    "colour": "#ffd500",
+    "display_on_board": false,
+    "display_status": false
+   },
+   "371858": {
+    "disruption_id": 371858,
+    "title": "Hurstbridge Line stations: Temporary car park closures and pedestrian access changes until further notice",
+    "url": "http://ptv.vic.gov.au/live-travel-updates/article/hurstbridge-line-stations-temporary-car-park-closures-and-pedestrian-access-changes-until-further-notice-2",
+    "description": "Stations on the Hurstbridge line will be affected by temporary car park closures, platform closures and changes to pedestrian access at select times, due to works as part of project and other maintenance works.",
+    "disruption_status": "Current",
+    "disruption_type": "Planned Closure",
+    "published_on": "2026-10-05T10:11:49Z",
+    "last_updated": "2026-11-17T08:22:23Z",
+    "from_date": "2026-10-05T09:59:00Z",
+    "to_date": null,
+    "routes": [
+     {
+      "route_type": 0,
+      "route_id": 8,
+      "route_name": "Hurstbridge",
+      "route_number": "",
+      "route_gtfs_id": "2-HBE",
+      "direction": null
+     }
+    ],
+    "stops": [],
+    "colour": "#ffd500",
+    "display_on_board": false,
+    "display_status": false
+   },
+   "374053": {
+    "disruption_id": 374053,
+    "title": "Glen Waverley Station: Temporary pedestrian access changes from Monday 9 November until late 2026",
+    "url": "http://ptv.vic.gov.au/live-travel-updates/article/glen-waverley-station-temporary-pedestrian-access-changes-from-monday-9-november-until-late-2026",
+    "description": "Glen Waverley Station will be affected by temporary pedestrian access changes from Monday 9 November to late 2026, due to a new walking and cycling path constructing on Coleman Parade.",
+    "disruption_status": "Current",
+    "disruption_type": "Station detour",
+    "published_on": "2026-11-09T01:41:10Z",
+    "last_updated": "2026-11-09T02:16:41Z",
+    "from_date": "2026-11-09T01:33:00Z",
+    "to_date": null,
+    "routes": [
+     {
+      "route_type": 0,
+      "route_id": 7,
+      "route_name": "Glen Waverley",
+      "route_number": "",
+      "route_gtfs_id": "2-GWY",
+      "direction": null
+     }
+    ],
+    "stops": [],
+    "colour": "#ffbb00",
+    "display_on_board": false,
+    "display_status": false
+   },
+   "374182": {
+    "disruption_id": 374182,
+    "title": "Werribee Line: Buses replace trains from 11.50pm to last service each night, Monday 7 December to Thursday 10 December 2026",
+    "url": "http://ptv.vic.gov.au/live-travel-updates/article/werribee-line-buses-replace-trains-from-11-50pm-to-last-service-each-night-monday-7-december-to-thursday-10-december-2026",
+    "description": "11.50pm to last service each night, Monday 7 December to Thursday 10 December",
+    "disruption_status": "Planned",
+    "disruption_type": "Planned Works",
+    "published_on": "2026-11-11T01:47:48Z",
+    "last_updated": "2026-11-11T01:47:49Z",
+    "from_date": "2026-12-07T12:50:00Z",
+    "to_date": "2026-12-10T16:00:00Z",
+    "routes": [
+     {
+      "route_type": 0,
+      "route_id": 16,
+      "route_name": "Werribee",
+      "route_number": "",
+      "route_gtfs_id": "2-WER",
+      "direction": null
+     }
+    ],
+    "stops": [],
+    "colour": "#ffd500",
+    "display_on_board": false,
+    "display_status": false
+   },
+   "374210": {
+    "disruption_id": 374210,
+    "title": "Moreland Station: Temporary car park closures from 6am Monday 16 November to mid-January 2027",
+    "url": "http://ptv.vic.gov.au/live-travel-updates/article/moreland-station-temporary-car-park-closures-from-6am-monday-16-november-to-mid-january-2027",
+    "description": "Moreland Station will be affected by temporary car space closures from 6am Monday 16 November to mid-January 2027, due to power works.",
+    "disruption_status": "Current",
+    "disruption_type": "Planned Closure",
+    "published_on": "2026-11-11T07:45:52Z",
+    "last_updated": "2026-11-11T07:50:06Z",
+    "from_date": "2026-11-15T19:00:00Z",
+    "to_date": null,
+    "routes": [
+     {
+      "route_type": 0,
+      "route_id": 15,
+      "route_name": "Upfield",
+      "route_number": "",
+      "route_gtfs_id": "2-UFD",
+      "direction": null
+     }
+    ],
+    "stops": [],
+    "colour": "#ffd500",
+    "display_on_board": false,
+    "display_status": false
+   },
+   "374272": {
+    "disruption_id": 374272,
+    "title": "Hurstbridge Line: Buses replace trains from 8.45pm to last service each night, Monday 7 December to Wednesday 9 December 2026",
+    "url": "http://ptv.vic.gov.au/live-travel-updates/article/hurstbridge-line-buses-replace-trains-from-8-45pm-to-last-service-each-night-monday-7-december-to-wednesday-9-december-2026",
+    "description": "From 8.45pm to last service each night, Monday 7 December to Wednesday 9 December",
+    "disruption_status": "Planned",
+    "disruption_type": "Planned Works",
+    "published_on": "2026-11-12T02:44:16Z",
+    "last_updated": "2026-12-02T05:38:20Z",
+    "from_date": "2026-12-07T09:45:00Z",
+    "to_date": "2026-12-09T16:00:00Z",
+    "routes": [
+     {
+      "route_type": 0,
+      "route_id": 8,
+      "route_name": "Hurstbridge",
+      "route_number": "",
+      "route_gtfs_id": "2-HBE",
+      "direction": null
+     }
+    ],
+    "stops": [],
+    "colour": "#ffd500",
+    "display_on_board": false,
+    "display_status": false
+   },
+   "374552": {
+    "disruption_id": 374552,
+    "title": "Mernda Line: Buses replace trains from 8.30pm to last service each night, Monday 7 December to Wednesday 9 December 2026",
+    "url": "http://ptv.vic.gov.au/live-travel-updates/article/mernda-line-buses-replace-trains-from-8-30pm-to-last-service-each-night-monday-7-december-to-wednesday-9-december-2026",
+    "description": "From 8.30pm to last service each night, Monday 7 December to Wednesday 9 December",
+    "disruption_status": "Planned",
+    "disruption_type": "Planned Works",
+    "published_on": "2026-11-17T02:19:27Z",
+    "last_updated": "2026-11-17T02:19:28Z",
+    "from_date": "2026-12-07T09:30:00Z",
+    "to_date": "2026-12-09T16:00:00Z",
+    "routes": [
+     {
+      "route_type": 0,
+      "route_id": 5,
+      "route_name": "Mernda",
+      "route_number": "",
+      "route_gtfs_id": "2-MDD",
+      "direction": null
+     }
+    ],
+    "stops": [],
+    "colour": "#ffd500",
+    "display_on_board": false,
+    "display_status": false
+   },
+   "374553": {
+    "disruption_id": 374553,
+    "title": "Belgrave, Lilydale and Glen Waverley lines: No City Loop trains from 9pm to last service each night, Monday 7 December to Wednesday 9 December 2026",
+    "url": "http://ptv.vic.gov.au/live-travel-updates/article/belgrave-lilydale-and-glen-waverley-lines-no-city-loop-trains-from-9pm-to-last-service-each-night-monday-7-december-to-wednesday-9-december-2026",
+    "description": "Trains run direct to and from Flinders Street, not via the City Loop",
+    "disruption_status": "Planned",
+    "disruption_type": "Planned Works",
+    "published_on": "2026-11-17T02:35:40Z",
+    "last_updated": "2026-11-17T02:35:41Z",
+    "from_date": "2026-12-07T10:00:00Z",
+    "to_date": "2026-12-09T16:00:00Z",
+    "routes": [
+     {
+      "route_type": 0,
+      "route_id": 2,
+      "route_name": "Belgrave",
+      "route_number": "",
+      "route_gtfs_id": "2-BEG",
+      "direction": null
+     },
+     {
+      "route_type": 0,
+      "route_id": 7,
+      "route_name": "Glen Waverley",
+      "route_number": "",
+      "route_gtfs_id": "2-GWY",
+      "direction": null
+     },
+     {
+      "route_type": 0,
+      "route_id": 9,
+      "route_name": "Lilydale",
+      "route_number": "",
+      "route_gtfs_id": "2-LIL",
+      "direction": null
+     }
+    ],
+    "stops": [],
+    "colour": "#ffd500",
+    "display_on_board": false,
+    "display_status": false
+   },
+   "374554": {
+    "disruption_id": 374554,
+    "title": "Craigieburn line: No City Loop trains from 9pm Friday 11 December to last service Sunday 13 December 2026",
+    "url": "http://ptv.vic.gov.au/live-travel-updates/article/craigieburn-line-no-city-loop-trains-from-9pm-friday-11-december-to-last-service-sunday-13-december-2026",
+    "description": "Trains run direct to and from Flinders Street, not via the City Loop",
+    "disruption_status": "Planned",
+    "disruption_type": "Planned Works",
+    "published_on": "2026-11-17T02:43:05Z",
+    "last_updated": "2026-11-17T02:43:06Z",
+    "from_date": "2026-12-11T10:00:00Z",
+    "to_date": "2026-12-13T16:00:00Z",
+    "routes": [
+     {
+      "route_type": 0,
+      "route_id": 3,
+      "route_name": "Craigieburn",
+      "route_number": "",
+      "route_gtfs_id": "2-CGB",
+      "direction": null
+     }
+    ],
+    "stops": [],
+    "colour": "#ffd500",
+    "display_on_board": false,
+    "display_status": false
+   },
+   "374562": {
+    "disruption_id": 374562,
+    "title": "Mernda Lines stations: Temporary car park closures and pedestrian access changes until further notice",
+    "url": "http://ptv.vic.gov.au/live-travel-updates/article/hurstbridge-and-mernda-lines-station-temporary-car-park-closures-and-pedestrian-access-changes-until-further-notice",
+    "description": "Stations on the Mernda line will be affected by temporary car park closures, platform closures and changes to pedestrian access at select times, due to works as part of project and other maintenance works.",
+    "disruption_status": "Current",
+    "disruption_type": "Planned Closure",
+    "published_on": "2026-11-17T05:25:38Z",
+    "last_updated": "2026-11-25T03:28:05Z",
+    "from_date": "2026-11-17T05:16:00Z",
+    "to_date": null,
+    "routes": [
+     {
+      "route_type": 0,
+      "route_id": 5,
+      "route_name": "Mernda",
+      "route_number": "",
+      "route_gtfs_id": "2-MDD",
+      "direction": null
+     }
+    ],
+    "stops": [],
+    "colour": "#ffd500",
+    "display_on_board": false,
+    "display_status": false
+   },
+   "374776": {
+    "disruption_id": 374776,
+    "title": "Hurstbridge Line: Buses replace trains from 8.30pm Friday 29 January to last service Sunday 28 February 2027",
+    "url": "http://ptv.vic.gov.au/live-travel-updates/article/hurstbridge-line-buses-replace-trains-from-8-30pm-friday-29-january-to-last-service-sunday-28-february-2027",
+    "description": "From 8.30pm Friday 29 January to last service Sunday 28 February",
+    "disruption_status": "Planned",
+    "disruption_type": "Planned Works",
+    "published_on": "2026-11-20T01:06:54Z",
+    "last_updated": "2026-11-20T01:06:55Z",
+    "from_date": "2027-01-29T09:30:00Z",
+    "to_date": "2027-02-28T16:00:00Z",
+    "routes": [
+     {
+      "route_type": 0,
+      "route_id": 8,
+      "route_name": "Hurstbridge",
+      "route_number": "",
+      "route_gtfs_id": "2-HBE",
+      "direction": null
+     }
+    ],
+    "stops": [],
+    "colour": "#ffd500",
+    "display_on_board": false,
+    "display_status": false
+   },
+   "374935": {
+    "disruption_id": 374935,
+    "title": "Upfield Line: Buses replace trains from 8.30pm Friday 11 December to last service Sunday 13 December 2026",
+    "url": "http://ptv.vic.gov.au/live-travel-updates/article/upfield-line-buses-replace-trains-from-8-30pm-friday-11-december-to-last-service-sunday-13-december-2026",
+    "description": "From 8.30pm Friday 11 December to last service Sunday 13 December",
+    "disruption_status": "Planned",
+    "disruption_type": "Planned Works",
+    "published_on": "2026-11-23T01:32:52Z",
+    "last_updated": "2026-11-23T01:32:52Z",
+    "from_date": "2026-12-11T09:30:00Z",
+    "to_date": "2026-12-13T16:00:00Z",
+    "routes": [
+     {
+      "route_type": 0,
+      "route_id": 15,
+      "route_name": "Upfield",
+      "route_number": "",
+      "route_gtfs_id": "2-UFD",
+      "direction": null
+     }
+    ],
+    "stops": [],
+    "colour": "#ffd500",
+    "display_on_board": false,
+    "display_status": false
+   },
+   "375016": {
+    "disruption_id": 375016,
+    "title": "Frankston Line: Buses replace trains from 7.45pm to last service each night, Monday 14 December to Wednesday 16 December 2026",
+    "url": "http://ptv.vic.gov.au/live-travel-updates/article/frankston-line-buses-replace-trains-from-7-45pm-to-last-service-each-night-monday-14-december-to-wednesday-16-december-2026",
+    "description": "From 7.45pm to last service each night, Monday 14 December to Wednesday 16 December",
+    "disruption_status": "Planned",
+    "disruption_type": "Planned Works",
+    "published_on": "2026-11-24T02:05:16Z",
+    "last_updated": "2026-11-24T02:05:17Z",
+    "from_date": "2026-12-14T08:45:00Z",
+    "to_date": "2026-12-16T16:00:00Z",
+    "routes": [
+     {
+      "route_type": 0,
+      "route_id": 6,
+      "route_name": "Frankston",
+      "route_number": "",
+      "route_gtfs_id": "2-FKN",
+      "direction": null
+     }
+    ],
+    "stops": [],
+    "colour": "#ffd500",
+    "display_on_board": false,
+    "display_status": false
+   },
+   "375019": {
+    "disruption_id": 375019,
+    "title": "Merlynston Station: Temporary car park closures from 3am Friday 11 December to 3am Monday 14 December 2026",
+    "url": "http://ptv.vic.gov.au/live-travel-updates/article/merlynston-station-temporary-car-park-closures-from-3am-friday-11-december-to-3am-monday-14-december-2026",
+    "description": "Merlynston Station will be affected by temporary car space closures from 3am Friday 11 December to 3am Monday 14 December, due to maintenance works.",
+    "disruption_status": "Planned",
+    "disruption_type": "Planned Closure",
+    "published_on": "2026-11-24T02:32:06Z",
+    "last_updated": "2026-11-24T02:32:07Z",
+    "from_date": "2026-12-10T16:00:00Z",
+    "to_date": "2026-12-13T16:00:00Z",
+    "routes": [
+     {
+      "route_type": 0,
+      "route_id": 15,
+      "route_name": "Upfield",
+      "route_number": "",
+      "route_gtfs_id": "2-UFD",
+      "direction": null
+     }
+    ],
+    "stops": [],
+    "colour": "#ffd500",
+    "display_on_board": false,
+    "display_status": false
+   }
+  },
+  "status": {
+   "version": "3.0",
+   "health": 1
+  }
+ }
+}

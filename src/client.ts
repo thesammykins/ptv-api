@@ -1,685 +1,499 @@
-import { z } from "zod";
-import { buildSignedUrl, type SigningCredentials } from "./request.js";
-import { RequestManager, type RequestManagerOptions } from "./request-manager.js";
-import { errorFromStatus, PTVNetworkError, PTVValidationError } from "./errors.js";
-import {
-  HEALTHCHECK_PATH,
-  buildHealthcheckParams,
-  HealthcheckResponseValidator,
-} from "./endpoints/healthcheck.js";
-import {
-  ROUTE_TYPES_PATH,
-  buildRouteTypesParams,
-  RouteTypesResponseValidator,
-} from "./endpoints/route-types.js";
-import {
-  ROUTES_PATH,
-  routePath,
-  buildRoutesParams,
-  RoutesResponseValidator,
-  RouteResponseValidator,
-} from "./endpoints/routes.js";
-import {
-  searchPath,
-  buildSearchParams,
-  SearchResponseValidator,
-} from "./endpoints/search.js";
-import {
-  departuresPath,
-  departuresForRoutePath,
-  buildDepartureParams,
-  DepartureResponseValidator,
-} from "./endpoints/departures.js";
-import {
-  stopsNearbyPath,
-  stopsOnRoutePath,
-  stopDetailsPath,
-  buildNearbyParams,
-  buildStopsRouteParams,
-  buildStopDetailsParams,
-  StopsLocationResponseValidator,
-  StopsRouteResponseValidator,
-  StopDetailsResponseValidator,
-} from "./endpoints/stops.js";
-import {
-  directionsPath,
-  directionsByIdPath,
-  directionsByIdAndTypePath,
-  DirectionsResponseValidator,
-} from "./endpoints/directions.js";
-import {
-  DISRUPTIONS_PATH,
-  DISRUPTION_MODES_PATH,
-  disruptionByIdPath,
-  disruptionsForRoutePath,
-  disruptionsForStopPath,
-  buildDisruptionParams,
-  DisruptionsResponseValidator,
-  DisruptionResponseValidator,
-  DisruptionModesResponseValidator,
-} from "./endpoints/disruptions.js";
-import {
-  runsPath,
-  runByRefPath,
-  runByRefAndTypePath,
-  runsForRoutePath,
-  buildRunParams,
-  RunsResponseValidator,
-  RunResponseValidator,
-} from "./endpoints/runs.js";
-import {
-  fareEstimatePath,
-  buildFareEstimateParams,
-  FareEstimateResponseValidator,
-} from "./endpoints/fare-estimate.js";
-import {
-  OUTLETS_PATH,
-  outletsNearbyPath,
-  buildOutletsParams,
-  OutletsResponseValidator,
-  OutletsNearbyResponseValidator,
-} from "./endpoints/outlets.js";
-import {
-  stoppingPatternPath,
-  buildStoppingPatternParams,
-  StoppingPatternResponseValidator,
-} from "./endpoints/patterns.js";
-import type {
-  HealthcheckResponse,
-  RouteTypesResponse,
-  RoutesResponse,
-  RouteResponse,
-  RoutesOptions,
-  SearchResponse,
-  SearchOptions,
-  DepartureResponse,
-  DepartureOptions,
-  StopsLocationResponse,
-  NearbyOptions,
-  StopsRouteResponse,
-  StopsRouteOptions,
-  DirectionsResponse,
-  DisruptionsResponse,
-  DisruptionResponse,
-  DisruptionModesResponse,
-  DisruptionOptions,
-  RunsResponse,
-  RunResponse,
-  RunOptions,
-  FareEstimateResponse,
-  FareEstimateOptions,
-  OutletsResponse,
-  OutletsNearbyResponse,
-  OutletsOptions,
-  StoppingPatternResponse,
-  StoppingPatternOptions,
-  StopDetailsResponse,
-  StopDetailsOptions,
-  ExtendedRunOptions,
-} from "./types.js";
+import { PTVError } from "./errors.js";
+import { createLimiter, type Limiter } from "./http/limiter.js";
+import { Transport, type Query, type RetryOptions, type SchemaDriftIssue } from "./http/transport.js";
+import type { DirectionId, DisruptionId, RouteId, RouteType, RunRef, StopId } from "./ids.js";
+import * as s from "./schemas/generated.js";
 
 const DEFAULT_BASE_URL = "https://timetableapi.ptv.vic.gov.au";
 
-export interface PTVClientOptions {
+/** Credential variables read by `PTV.fromEnv()`, canonical name first. */
+export const DEV_ID_VARIABLES = ["PTV_TIMETABLE_DEV_ID", "PTV_USER_ID", "PTV_API_USERID", "PTV_DEV_ID"] as const;
+export const API_KEY_VARIABLES = ["PTV_TIMETABLE_API_KEY", "PTV_API_KEY"] as const;
+
+export interface PTVOptions {
+  /** Timetable API developer ID (`devid`). */
+  devId: string;
+  /** Timetable API signing key. */
+  apiKey: string;
   baseUrl?: string;
   fetch?: typeof globalThis.fetch;
-  timeout?: number;
+  /** Per attempt, counted from when the request is sent. Default 10 000 ms. */
+  timeoutMs?: number;
+  /** Retries for 429, 502, 503, 504 and network errors; `false` turns them off. */
+  retry?: RetryOptions | false;
+  /** Share one limiter between clients. Default: concurrency 2, 200 ms between starts. */
+  limiter?: Limiter;
+  /** Called once per endpoint and field when a response differs from the schema. */
+  onSchemaDrift?: (issue: SchemaDriftIssue) => void;
 }
 
-/**
- * Client for the PTV Timetable API v3.
- * @description Provides type-safe access to all Public Transport Victoria endpoints with automatic HMAC-SHA1 request signing.
- */
-export class PTVClient {
-  private readonly credentials: SigningCredentials;
-  private readonly baseUrl: string;
-  private readonly requestManager: RequestManager;
+export type CallOptions = { signal?: AbortSignal };
 
-  /**
-   * Creates a new PTV API client.
-   * @param devId - Your PTV API developer ID
-   * @param apiKey - Your PTV API key (used for HMAC-SHA1 signing)
-   * @param options - Optional configuration for base URL, fetch implementation, and request timeout
-   */
-  constructor(devId: string, apiKey: string, options?: PTVClientOptions) {
-    this.credentials = { devId, apiKey };
-    this.baseUrl = options?.baseUrl ?? DEFAULT_BASE_URL;
+/** Objects the departures and pattern endpoints can return in full. */
+export type Expand = "all" | "stop" | "route" | "run" | "direction" | "disruption" | "vehiclePosition" | "vehicleDescriptor";
+/** Objects the runs endpoints can return in full. */
+export type RunExpand = "all" | "vehiclePosition" | "vehicleDescriptor";
 
-    const rmOptions: RequestManagerOptions = {};
-    if (options?.fetch) rmOptions.fetch = options.fetch;
-    if (options?.timeout) rmOptions.timeout = options.timeout;
-    this.requestManager = new RequestManager(rmOptions);
+const EXPAND_CODES: Record<Expand, number> = {
+  all: 0,
+  stop: 1,
+  route: 2,
+  run: 3,
+  direction: 4,
+  disruption: 5,
+  vehiclePosition: 6,
+  vehicleDescriptor: 7,
+};
+const RUN_EXPAND_CODES: Record<RunExpand, number> = { all: 0, vehiclePosition: 1, vehicleDescriptor: 2 };
+
+export type DisruptionStatus = "current" | "planned";
+const DISRUPTION_STATUS_CODES: Record<DisruptionStatus, number> = { current: 0, planned: 1 };
+
+export type StopDetail = "location" | "amenities" | "accessibility" | "contact" | "ticket" | "staffing" | "disruptions";
+
+/** A departure with its expanded objects looked up. */
+export type DepartureItem<D> = D & {
+  /** Estimated departure when PTV has one, otherwise scheduled. */
+  when: Date | undefined;
+  run?: s.Run;
+  route?: s.RouteWithStatus;
+  stop?: s.StopModel | s.StoppingPatternStop;
+  direction?: s.Direction;
+  disruptions: s.Disruption[];
+};
+
+export type DeparturesResult = s.DeparturesResponse & { items: DepartureItem<s.Departure>[] };
+export type PatternResult = s.StoppingPattern & { items: DepartureItem<s.PatternDeparture>[] };
+
+/** Client for the PTV Timetable API v3. */
+export class PTV {
+  private readonly http: Transport;
+
+  constructor(options: PTVOptions) {
+    if (!options?.devId || !options?.apiKey) {
+      throw new PTVError({ kind: "config", endpoint: "(client)", detail: "devId and apiKey are required" });
+    }
+    const retry = options.retry === false ? false : { attempts: 3, maxDelayMs: 30_000, ...options.retry };
+    this.http = new Transport({
+      devId: String(options.devId),
+      apiKey: options.apiKey,
+      baseUrl: (options.baseUrl ?? DEFAULT_BASE_URL).replace(/\/+$/, ""),
+      fetch: options.fetch ?? globalThis.fetch.bind(globalThis),
+      timeoutMs: options.timeoutMs ?? 10_000,
+      retry,
+      limiter: options.limiter ?? createLimiter(),
+      onSchemaDrift: options.onSchemaDrift,
+    });
   }
 
-  private async request<T extends z.ZodTypeAny>(
-    path: string,
-    params: Record<string, string | number | boolean | (string | number)[]>,
-    validator: T,
-  ): Promise<z.output<T>> {
-    const url = buildSignedUrl(this.baseUrl, path, params, this.credentials);
-    const response = await this.requestManager.execute(url, path);
+  /**
+   * Reads the developer ID from PTV_TIMETABLE_DEV_ID (or PTV_USER_ID,
+   * PTV_API_USERID, PTV_DEV_ID) and the key from PTV_TIMETABLE_API_KEY (or
+   * PTV_API_KEY).
+   */
+  static fromEnv(
+    options: Omit<PTVOptions, "devId" | "apiKey"> = {},
+    env: Record<string, string | undefined> = globalThis.process?.env ?? {},
+  ): PTV {
+    const pick = (names: readonly string[]) => names.map((name) => env[name]?.trim()).find(Boolean);
+    const devId = pick(DEV_ID_VARIABLES);
+    const apiKey = pick(API_KEY_VARIABLES);
+    const missing = [
+      !devId && `${DEV_ID_VARIABLES[0]} (or ${DEV_ID_VARIABLES.slice(1).join(", ")})`,
+      !apiKey && `${API_KEY_VARIABLES[0]} (or ${API_KEY_VARIABLES.slice(1).join(", ")})`,
+    ].filter(Boolean);
+    if (missing.length > 0) {
+      throw new PTVError({ kind: "config", endpoint: "(env)", detail: `missing ${missing.join(" and ")}` });
+    }
+    return new PTV({ ...options, devId: devId!, apiKey: apiKey! });
+  }
 
-    if (!response.ok) {
-      let body: unknown;
-      try {
-        const text = await response.text();
-        try {
-          body = JSON.parse(text);
-        } catch {
-          body = text || undefined;
+  readonly routeTypes = {
+    /** `/v3/route_types` */
+    list: (o: CallOptions = {}) => this.http.get("/v3/route_types", {}, s.RouteTypesResponseSchema, o.signal),
+  };
+
+  readonly routes = {
+    /** `/v3/routes` */
+    list: (o: { routeTypes?: RouteType[]; name?: string } & CallOptions = {}) =>
+      this.http.get("/v3/routes", { route_types: o.routeTypes, route_name: o.name }, s.RoutesResponseSchema, o.signal),
+    /** `/v3/routes/{route_id}` */
+    get: (o: { routeId: RouteId; includeGeopath?: boolean; geopathAt?: Date } & CallOptions) =>
+      this.http.get(
+        `/v3/routes/${o.routeId}`,
+        { include_geopath: o.includeGeopath, geopath_utc: o.geopathAt },
+        s.RouteResponseSchema,
+        o.signal,
+      ),
+  };
+
+  /**
+   * `/v3/search/{search_term}`. A `/` in the term breaks PTV's signature, so it
+   * is sent as a space. PTV returns only routes for numeric or very short terms.
+   */
+  search(
+    o: {
+      term: string;
+      routeTypes?: RouteType[];
+      near?: { lat: number; lon: number; maxDistance?: number };
+      includeOutlets?: boolean;
+      matchStopBySuburb?: boolean;
+      matchRouteBySuburb?: boolean;
+      matchStopByGtfsStopId?: boolean;
+    } & CallOptions,
+  ) {
+    const term = o.term.replaceAll("/", " ").split(/\s+/).filter(Boolean).join(" ");
+    if (!term) throw new PTVError({ kind: "config", endpoint: "/v3/search", detail: "term is empty" });
+    const query: Query = {
+      route_types: o.routeTypes,
+      latitude: o.near?.lat,
+      longitude: o.near?.lon,
+      max_distance: o.near?.maxDistance,
+      include_outlets: o.includeOutlets,
+      match_stop_by_suburb: o.matchStopBySuburb,
+      match_route_by_suburb: o.matchRouteBySuburb,
+      match_stop_by_gtfs_stop_id: o.matchStopByGtfsStopId,
+    };
+    return this.http.get(`/v3/search/${encodeURIComponent(term)}`, query, s.SearchResultSchema, o.signal);
+  }
+
+  readonly departures = {
+    /**
+     * `/v3/departures/route_type/{route_type}/stop/{stop_id}`, or
+     * `…/route/{route_id}` when `routeId` is set. `items` joins each departure
+     * to its expanded run, route, stop, direction and disruptions.
+     */
+    list: async (
+      o: {
+        routeType: RouteType;
+        stopId: StopId;
+        routeId?: RouteId;
+        directionId?: DirectionId;
+        /** Not accepted together with `routeId`. */
+        platforms?: number[];
+        from?: Date;
+        maxResults?: number;
+        includeCancelled?: boolean;
+        lookBackwards?: boolean;
+        expand?: Expand[];
+        includeGeopath?: boolean;
+        /** Treat `stopId` as a GTFS stop ID. */
+        gtfs?: boolean;
+      } & CallOptions,
+    ): Promise<DeparturesResult> => {
+      let path = `/v3/departures/route_type/${o.routeType}/stop/${o.stopId}`;
+      if (o.routeId !== undefined) {
+        if (o.platforms?.length) {
+          throw new PTVError({ kind: "config", endpoint: path, detail: "platforms cannot be combined with routeId" });
         }
-      } catch {
-        // ignore — body stays undefined
+        path += `/route/${o.routeId}`;
       }
-      throw errorFromStatus(response.status, path, body);
-    }
-
-    let body: unknown;
-    try {
-      const text = await response.text();
-      body = JSON.parse(text);
-    } catch (err) {
-      throw new PTVNetworkError(
+      const response = await this.http.get(
         path,
-        new TypeError(
-          `Invalid JSON response (status ${response.status}, content-type: ${response.headers.get("content-type") ?? "none"})`,
-        ),
+        {
+          platform_numbers: o.platforms,
+          direction_id: o.directionId,
+          gtfs: o.gtfs,
+          date_utc: o.from,
+          max_results: o.maxResults,
+          include_cancelled: o.includeCancelled,
+          look_backwards: o.lookBackwards,
+          expand: o.expand?.map((e) => EXPAND_CODES[e]),
+          include_geopath: o.includeGeopath,
+        },
+        s.DeparturesResponseSchema,
+        o.signal,
       );
-    }
+      return { ...response, items: joinDepartures(response, response.disruptions ?? {}) };
+    },
+  };
 
-    const result = validator.safeParse(body);
-    if (!result.success) {
-      throw new PTVValidationError(path, result.error.issues, body);
-    }
+  readonly stops = {
+    /** `/v3/stops/location/{latitude},{longitude}` */
+    near: (
+      o: {
+        lat: number;
+        lon: number;
+        routeTypes?: RouteType[];
+        maxResults?: number;
+        maxDistance?: number;
+        includeDisruptions?: boolean;
+      } & CallOptions,
+    ) =>
+      this.http.get(
+        `/v3/stops/location/${o.lat},${o.lon}`,
+        {
+          route_types: o.routeTypes,
+          max_results: o.maxResults,
+          max_distance: o.maxDistance,
+          stop_disruptions: o.includeDisruptions,
+        },
+        s.StopsByDistanceResponseSchema,
+        o.signal,
+      ),
+    /** `/v3/stops/route/{route_id}/route_type/{route_type}` */
+    onRoute: (
+      o: {
+        routeId: RouteId;
+        routeType: RouteType;
+        directionId?: DirectionId;
+        includeDisruptions?: boolean;
+        includeGeopath?: boolean;
+        geopathAt?: Date;
+        includeAdvertisedInterchange?: boolean;
+      } & CallOptions,
+    ) =>
+      this.http.get(
+        `/v3/stops/route/${o.routeId}/route_type/${o.routeType}`,
+        {
+          direction_id: o.directionId,
+          stop_disruptions: o.includeDisruptions,
+          include_geopath: o.includeGeopath,
+          geopath_utc: o.geopathAt,
+          include_advertised_interchange: o.includeAdvertisedInterchange,
+        },
+        s.StopsOnRouteResponseSchema,
+        o.signal,
+      ),
+    /** `/v3/stops/{stop_id}/route_type/{route_type}` */
+    get: (o: { stopId: StopId; routeType: RouteType; include?: StopDetail[]; gtfs?: boolean } & CallOptions) => {
+      const include = new Set(o.include ?? []);
+      const flag = (detail: StopDetail) => (include.has(detail) ? true : undefined);
+      return this.http.get(
+        `/v3/stops/${o.stopId}/route_type/${o.routeType}`,
+        {
+          stop_location: flag("location"),
+          stop_amenities: flag("amenities"),
+          stop_accessibility: flag("accessibility"),
+          stop_contact: flag("contact"),
+          stop_ticket: flag("ticket"),
+          stop_staffing: flag("staffing"),
+          stop_disruptions: flag("disruptions"),
+          gtfs: o.gtfs,
+        },
+        s.StopResponseSchema,
+        o.signal,
+      );
+    },
+  };
 
-    return result.data;
-  }
+  readonly directions = {
+    /** `/v3/directions/route/{route_id}` */
+    forRoute: (o: { routeId: RouteId } & CallOptions) =>
+      this.http.get(`/v3/directions/route/${o.routeId}`, {}, s.DirectionsResponseSchema, o.signal),
+    /** `/v3/directions/{direction_id}`, or `…/route_type/{route_type}` when `routeType` is set. */
+    get: (o: { directionId: DirectionId; routeType?: RouteType } & CallOptions) =>
+      this.http.get(
+        o.routeType === undefined
+          ? `/v3/directions/${o.directionId}`
+          : `/v3/directions/${o.directionId}/route_type/${o.routeType}`,
+        {},
+        s.DirectionsResponseSchema,
+        o.signal,
+      ),
+  };
 
-  /**
-   * Check API health and connectivity.
-   * @description Tests whether the API is responding and your credentials are valid.
-   * @returns API health status and metadata
-   * @see https://timetableapi.ptv.vic.gov.au/swagger/ui/index#!/Healthcheck
-   * @example
-   * ```typescript
-   * const client = new PTVClient(devId, apiKey);
-   * const health = await client.healthcheck();
-   * console.log(health.status); // "alive"
-   * ```
-   */
-  async healthcheck(): Promise<HealthcheckResponse> {
-    return this.request(
-      HEALTHCHECK_PATH,
-      buildHealthcheckParams(),
-      HealthcheckResponseValidator,
-    );
-  }
+  readonly disruptions = {
+    /** `/v3/disruptions` */
+    list: (o: { routeTypes?: RouteType[]; modes?: number[]; status?: DisruptionStatus } & CallOptions = {}) =>
+      this.http.get(
+        "/v3/disruptions",
+        { route_types: o.routeTypes, disruption_modes: o.modes, disruption_status: status(o.status) },
+        s.DisruptionsResponseSchema,
+        o.signal,
+      ),
+    /** `/v3/disruptions/route/{route_id}`, or `…/stop/{stop_id}` when `stopId` is set. */
+    forRoute: (o: { routeId: RouteId; stopId?: StopId; status?: DisruptionStatus } & CallOptions) =>
+      this.http.get(
+        o.stopId === undefined
+          ? `/v3/disruptions/route/${o.routeId}`
+          : `/v3/disruptions/route/${o.routeId}/stop/${o.stopId}`,
+        { disruption_status: status(o.status) },
+        s.DisruptionsResponseSchema,
+        o.signal,
+      ),
+    /** `/v3/disruptions/stop/{stop_id}` */
+    forStop: (o: { stopId: StopId; status?: DisruptionStatus } & CallOptions) =>
+      this.http.get(
+        `/v3/disruptions/stop/${o.stopId}`,
+        { disruption_status: status(o.status) },
+        s.DisruptionsResponseSchema,
+        o.signal,
+      ),
+    /** `/v3/disruptions/{disruption_id}` */
+    get: (o: { disruptionId: DisruptionId } & CallOptions) =>
+      this.http.get(`/v3/disruptions/${o.disruptionId}`, {}, s.DisruptionResponseSchema, o.signal),
+    /** `/v3/disruptions/modes` */
+    modes: (o: CallOptions = {}) => this.http.get("/v3/disruptions/modes", {}, s.DisruptionModesResponseSchema, o.signal),
+  };
 
-  /**
-   * Get all transport mode types.
-   * @description Returns route type IDs and names (train, tram, bus, vline, night bus).
-   * @returns List of route types with IDs and names
-   * @see https://timetableapi.ptv.vic.gov.au/swagger/ui/index#!/Route_Types
-   */
-  async routeTypes(): Promise<RouteTypesResponse> {
-    return this.request(
-      ROUTE_TYPES_PATH,
-      buildRouteTypesParams(),
-      RouteTypesResponseValidator,
-    );
-  }
+  readonly runs = {
+    /** `/v3/runs/route/{route_id}`, or `…/route_type/{route_type}` when `routeType` is set. */
+    forRoute: (
+      o: {
+        routeId: RouteId;
+        routeType?: RouteType;
+        expand?: RunExpand[];
+        from?: Date;
+        includeAdvertisedInterchange?: boolean;
+      } & CallOptions,
+    ) =>
+      this.http.get(
+        o.routeType === undefined
+          ? `/v3/runs/route/${o.routeId}`
+          : `/v3/runs/route/${o.routeId}/route_type/${o.routeType}`,
+        {
+          expand: o.expand?.map((e) => RUN_EXPAND_CODES[e]),
+          date_utc: o.from,
+          include_advertised_interchange: o.includeAdvertisedInterchange,
+        },
+        s.RunsResponseSchema,
+        o.signal,
+      ),
+    /**
+     * `/v3/runs/{run_ref}`, or `…/route_type/{route_type}` when `routeType` is
+     * set. Both return a `runs` array. PTV answers 400 for some Metro run refs
+     * combined with route type 0; leave `routeType` out to avoid that.
+     */
+    get: (
+      o: {
+        runRef: RunRef;
+        routeType?: RouteType;
+        expand?: RunExpand[];
+        from?: Date;
+        includeGeopath?: boolean;
+        /** Not accepted together with `routeType`. */
+        includeAdvertisedInterchange?: boolean;
+      } & CallOptions,
+    ) => {
+      const base = `/v3/runs/${encodeURIComponent(o.runRef)}`;
+      if (o.routeType !== undefined && o.includeAdvertisedInterchange !== undefined) {
+        throw new PTVError({
+          kind: "config",
+          endpoint: base,
+          detail: "includeAdvertisedInterchange cannot be combined with routeType",
+        });
+      }
+      return this.http.get(
+        o.routeType === undefined ? base : `${base}/route_type/${o.routeType}`,
+        {
+          expand: o.expand?.map((e) => RUN_EXPAND_CODES[e]),
+          date_utc: o.from,
+          include_geopath: o.includeGeopath,
+          include_advertised_interchange: o.includeAdvertisedInterchange,
+        },
+        s.RunsResponseSchema,
+        o.signal,
+      );
+    },
+  };
 
-  /**
-   * Get all routes, optionally filtered by route types or name.
-   * @description Returns all route information including route numbers, names, and service types.
-   * @param opts - Optional filters for route types and route name
-   * @returns List of routes matching filters
-   * @see https://timetableapi.ptv.vic.gov.au/swagger/ui/index#!/Routes
-   * @example
-   * ```typescript
-   * const routes = await client.routes({ routeTypes: [0, 1] }); // trains and trams
-   * ```
-   */
-  async routes(opts?: RoutesOptions): Promise<RoutesResponse> {
-    return this.request(
-      ROUTES_PATH,
-      buildRoutesParams(opts),
-      RoutesResponseValidator,
-    );
-  }
+  readonly patterns = {
+    /** `/v3/pattern/run/{run_ref}/route_type/{route_type}` */
+    get: async (
+      o: {
+        runRef: RunRef;
+        routeType: RouteType;
+        expand?: Expand[];
+        stopId?: StopId;
+        from?: Date;
+        includeSkippedStops?: boolean;
+        includeGeopath?: boolean;
+        includeAdvertisedInterchange?: boolean;
+      } & CallOptions,
+    ): Promise<PatternResult> => {
+      const response = await this.http.get(
+        `/v3/pattern/run/${encodeURIComponent(o.runRef)}/route_type/${o.routeType}`,
+        {
+          expand: o.expand?.map((e) => EXPAND_CODES[e]),
+          stop_id: o.stopId,
+          date_utc: o.from,
+          include_skipped_stops: o.includeSkippedStops,
+          include_geopath: o.includeGeopath,
+          include_advertised_interchange: o.includeAdvertisedInterchange,
+        },
+        s.StoppingPatternSchema,
+        o.signal,
+      );
+      const byId = Object.fromEntries((response.disruptions ?? []).map((d) => [String(d.disruption_id), d]));
+      return { ...response, items: joinDepartures(response, byId) };
+    },
+  };
 
-  /**
-   * Get details for a specific route by ID.
-   * @description Returns route name, number, type, and service information.
-   * @param routeId - The route ID to retrieve
-   * @returns Route details
-   * @see https://timetableapi.ptv.vic.gov.au/swagger/ui/index#!/Routes
-   */
-  async route(routeId: number): Promise<RouteResponse> {
-    return this.request(
-      routePath(routeId),
-      {},
-      RouteResponseValidator,
-    );
-  }
+  readonly outlets = {
+    /** `/v3/outlets`. PTV ignores `maxResults` here and returns every outlet. */
+    list: (o: { maxResults?: number } & CallOptions = {}) =>
+      this.http.get("/v3/outlets", { max_results: o.maxResults }, s.OutletResponseSchema, o.signal),
+    /** `/v3/outlets/location/{latitude},{longitude}` */
+    near: (o: { lat: number; lon: number; maxDistance?: number; maxResults?: number } & CallOptions) =>
+      this.http.get(
+        `/v3/outlets/location/${o.lat},${o.lon}`,
+        { max_distance: o.maxDistance, max_results: o.maxResults },
+        s.OutletGeolocationResponseSchema,
+        o.signal,
+      ),
+  };
 
-  /**
-   * Search for stops, routes, and outlets by name.
-   * @description Full-text search across stops, routes, and myki outlets.
-   * @param term - Search term (station name, route number, etc.)
-   * @param opts - Optional filters for route types, latitude, longitude, max distance, and include outlets flag
-   * @returns Search results grouped by type (stops, routes, outlets)
-   * @see https://timetableapi.ptv.vic.gov.au/swagger/ui/index#!/Search
-   * @example
-   * ```typescript
-   * const results = await client.search("Flinders", { routeTypes: [0] });
-   * console.log(results.stops); // Flinders Street Station, etc.
-   * ```
-   */
-  async search(term: string, opts?: SearchOptions): Promise<SearchResponse> {
-    return this.request(
-      searchPath(term),
-      buildSearchParams(opts),
-      SearchResponseValidator,
-    );
-  }
+  readonly fares = {
+    /** `/v3/fare_estimate/min_zone/{minZone}/max_zone/{maxZone}` */
+    estimate: (
+      o: {
+        minZone: number;
+        maxZone: number;
+        touchOn?: Date;
+        touchOff?: Date;
+        freeTramZone?: boolean;
+        overlapZone?: boolean;
+        routeTypes?: RouteType[];
+      } & CallOptions,
+    ) =>
+      this.http.get(
+        `/v3/fare_estimate/min_zone/${o.minZone}/max_zone/${o.maxZone}`,
+        {
+          journey_touch_on_utc: fareTime(o.touchOn),
+          journey_touch_off_utc: fareTime(o.touchOff),
+          is_journey_in_free_tram_zone: o.freeTramZone,
+          is_journey_in_overlap_zone: o.overlapZone,
+          travelled_route_types: o.routeTypes,
+        },
+        s.FareEstimateResponseSchema,
+        o.signal,
+      ),
+  };
+}
 
-  /**
-   * Get upcoming departures from a stop for all routes.
-   * @description Returns scheduled and real-time departure information from a stop.
-   * @param routeType - Transport mode type (0=train, 1=tram, 2=bus, 3=vline, 4=night bus)
-   * @param stopId - Stop identifier
-   * @param opts - Optional filters for platform, direction, date/time, max results, and expand options
-   * @returns Departures, routes, runs, directions, and disruptions
-   * @see https://timetableapi.ptv.vic.gov.au/swagger/ui/index#!/Departures
-   * @example
-   * ```typescript
-   * const deps = await client.departures(0, 1071, { maxResults: 5, expand: ["run", "route"] });
-   * console.log(deps.departures); // Next 5 departures from Flinders Street
-   * ```
-   */
-  async departures(
-    routeType: number,
-    stopId: number,
-    opts?: DepartureOptions,
-  ): Promise<DepartureResponse> {
-    return this.request(
-      departuresPath(routeType, stopId),
-      buildDepartureParams(opts),
-      DepartureResponseValidator,
-    );
-  }
+function status(value: DisruptionStatus | undefined): number | undefined {
+  return value === undefined ? undefined : DISRUPTION_STATUS_CODES[value];
+}
 
-  /**
-   * Get upcoming departures from a stop for a specific route.
-   * @description Returns scheduled and real-time departures filtered to a single route.
-   * @param routeType - Transport mode type
-   * @param stopId - Stop identifier
-   * @param routeId - Route identifier to filter departures
-   * @param opts - Optional filters for direction, date/time, max results, and expand options
-   * @returns Departures for the specified route
-   * @see https://timetableapi.ptv.vic.gov.au/swagger/ui/index#!/Departures
-   */
-  async departuresForRoute(
-    routeType: number,
-    stopId: number,
-    routeId: number,
-    opts?: DepartureOptions,
-  ): Promise<DepartureResponse> {
-    return this.request(
-      departuresForRoutePath(routeType, stopId, routeId),
-      buildDepartureParams(opts),
-      DepartureResponseValidator,
-    );
-  }
+/** Swagger asks for `yyyy-M-d H:m` in UTC. */
+function fareTime(date: Date | undefined): string | undefined {
+  if (!date) return undefined;
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${date.getUTCFullYear()}-${date.getUTCMonth() + 1}-${date.getUTCDate()} ${pad(date.getUTCHours())}:${pad(date.getUTCMinutes())}`;
+}
 
-  /**
-   * Find stops near a geographic location.
-   * @description Returns stops within a specified distance of a latitude/longitude coordinate.
-   * @param lat - Latitude in decimal degrees
-   * @param lon - Longitude in decimal degrees
-   * @param opts - Optional filters for route types, max results, and max distance (meters)
-   * @returns Stops near the location with distances
-   * @see https://timetableapi.ptv.vic.gov.au/swagger/ui/index#!/Stops
-   * @example
-   * ```typescript
-   * const stops = await client.stopsNearby(-37.8136, 144.9631, { maxDistance: 500 });
-   * ```
-   */
-  async stopsNearby(
-    lat: number,
-    lon: number,
-    opts?: NearbyOptions,
-  ): Promise<StopsLocationResponse> {
-    return this.request(
-      stopsNearbyPath(lat, lon),
-      buildNearbyParams(opts),
-      StopsLocationResponseValidator,
-    );
-  }
+interface Expanded {
+  runs?: Record<string, s.Run> | null;
+  routes?: Record<string, s.RouteWithStatus> | null;
+  stops?: Record<string, s.StopModel | s.StoppingPatternStop> | null;
+  directions?: Record<string, s.Direction> | null;
+}
 
-  /**
-   * Get all stops on a route.
-   * @description Returns stops served by a route, optionally filtered by direction.
-   * @param routeId - Route identifier
-   * @param routeType - Transport mode type
-   * @param opts - Optional direction ID and stop disruptions flag
-   * @returns Stops on the route with geographic coordinates
-   * @see https://timetableapi.ptv.vic.gov.au/swagger/ui/index#!/Stops
-   */
-  async stopsOnRoute(
-    routeId: number,
-    routeType: number,
-    opts?: StopsRouteOptions,
-  ): Promise<StopsRouteResponse> {
-    return this.request(
-      stopsOnRoutePath(routeId, routeType),
-      buildStopsRouteParams(opts),
-      StopsRouteResponseValidator,
-    );
-  }
-
-  /**
-   * Get directions for a route.
-   * @description Returns direction IDs and names (e.g., "City", "Upfield") for all directions a route travels.
-   * @param routeId - Route identifier
-   * @returns Directions for the route
-   * @see https://timetableapi.ptv.vic.gov.au/swagger/ui/index#!/Directions
-   */
-  async directions(routeId: number): Promise<DirectionsResponse> {
-    return this.request(
-      directionsPath(routeId),
-      {},
-      DirectionsResponseValidator,
-    );
-  }
-
-  /**
-   * Get all current service disruptions.
-   * @description Returns current and planned disruptions across the network.
-   * @param opts - Optional filters for route types and disruption modes
-   * @returns All disruptions matching filters
-   * @see https://timetableapi.ptv.vic.gov.au/swagger/ui/index#!/Disruptions
-   */
-  async disruptions(opts?: DisruptionOptions): Promise<DisruptionsResponse> {
-    return this.request(
-      DISRUPTIONS_PATH,
-      buildDisruptionParams(opts),
-      DisruptionsResponseValidator,
-    );
-  }
-
-  /**
-   * Get disruptions affecting a specific route.
-   * @description Returns all current disruptions for a route.
-   * @param routeId - Route identifier
-   * @returns Disruptions for the route
-   * @see https://timetableapi.ptv.vic.gov.au/swagger/ui/index#!/Disruptions
-   */
-  async disruptionsForRoute(routeId: number): Promise<DisruptionsResponse> {
-    return this.request(
-      disruptionsForRoutePath(routeId),
-      {},
-      DisruptionsResponseValidator,
-    );
-  }
-
-  /**
-   * Get disruptions affecting a specific stop.
-   * @description Returns all current disruptions for a stop.
-   * @param stopId - Stop identifier
-   * @returns Disruptions for the stop
-   * @see https://timetableapi.ptv.vic.gov.au/swagger/ui/index#!/Disruptions
-   */
-  async disruptionsForStop(stopId: number): Promise<DisruptionsResponse> {
-    return this.request(
-      disruptionsForStopPath(stopId),
-      {},
-      DisruptionsResponseValidator,
-    );
-  }
-
-  /**
-   * Get all runs for a route.
-   * @description Returns service runs (trips) for a route, optionally filtered by date.
-   * @param routeId - Route identifier
-   * @param routeType - Transport mode type
-   * @param opts - Optional date filter and expand options (VehiclePosition, VehicleDescriptor, etc.)
-   * @returns Runs for the route
-   * @see https://timetableapi.ptv.vic.gov.au/swagger/ui/index#!/Runs
-   */
-  async runs(
-    routeId: number,
-    routeType: number,
-    opts?: ExtendedRunOptions,
-  ): Promise<RunsResponse> {
-    return this.request(
-      runsPath(routeId, routeType),
-      buildRunParams(opts),
-      RunsResponseValidator,
-    );
-  }
-
-  /**
-   * Get direction name by direction ID.
-   * @description Returns direction information for a given direction ID.
-   * @param directionId - Direction identifier
-   * @returns Direction details
-   * @see https://timetableapi.ptv.vic.gov.au/swagger/ui/index#!/Directions
-   */
-  async directionsById(directionId: number): Promise<DirectionsResponse> {
-    return this.request(
-      directionsByIdPath(directionId),
-      {},
-      DirectionsResponseValidator,
-    );
-  }
-
-  /**
-   * Get direction name by direction ID and route type.
-   * @description Returns direction information filtered by transport mode.
-   * @param directionId - Direction identifier
-   * @param routeType - Transport mode type
-   * @returns Direction details
-   * @see https://timetableapi.ptv.vic.gov.au/swagger/ui/index#!/Directions
-   */
-  async directionsByIdAndType(
-    directionId: number,
-    routeType: number,
-  ): Promise<DirectionsResponse> {
-    return this.request(
-      directionsByIdAndTypePath(directionId, routeType),
-      {},
-      DirectionsResponseValidator,
-    );
-  }
-
-  /**
-   * Get details for a specific disruption.
-   * @description Returns full disruption information including title, description, and affected services.
-   * @param disruptionId - Disruption identifier
-   * @returns Disruption details
-   * @see https://timetableapi.ptv.vic.gov.au/swagger/ui/index#!/Disruptions
-   */
-  async disruptionById(disruptionId: number): Promise<DisruptionResponse> {
-    return this.request(
-      disruptionByIdPath(disruptionId),
-      {},
-      DisruptionResponseValidator,
-    );
-  }
-
-  /**
-   * Get all disruption mode types.
-   * @description Returns available disruption mode identifiers (e.g., planned works, unplanned outage).
-   * @returns List of disruption modes
-   * @see https://timetableapi.ptv.vic.gov.au/swagger/ui/index#!/Disruptions
-   */
-  async disruptionModes(): Promise<DisruptionModesResponse> {
-    return this.request(
-      DISRUPTION_MODES_PATH,
-      {},
-      DisruptionModesResponseValidator,
-    );
-  }
-
-  /**
-   * Estimate fare for a journey between zones.
-   * @description Returns myki fare estimates for journeys across zones.
-   * @param minZone - Starting zone number
-   * @param maxZone - Ending zone number
-   * @param opts - Optional journey touch on/off times
-   * @returns Fare estimate
-   * @see https://timetableapi.ptv.vic.gov.au/swagger/ui/index#!/Fare_Estimate
-   */
-  async fareEstimate(
-    minZone: number,
-    maxZone: number,
-    opts?: FareEstimateOptions,
-  ): Promise<FareEstimateResponse> {
-    return this.request(
-      fareEstimatePath(minZone, maxZone),
-      buildFareEstimateParams(opts),
-      FareEstimateResponseValidator,
-    );
-  }
-
-  /**
-   * Get all myki ticket outlets.
-   * @description Returns ticket outlet locations across the network.
-   * @param opts - Optional max results filter
-   * @returns List of ticket outlets
-   * @see https://timetableapi.ptv.vic.gov.au/swagger/ui/index#!/Outlets
-   */
-  async outlets(opts?: OutletsOptions): Promise<OutletsResponse> {
-    return this.request(
-      OUTLETS_PATH,
-      buildOutletsParams(opts),
-      OutletsResponseValidator,
-    );
-  }
-
-  /**
-   * Find myki outlets near a location.
-   * @description Returns ticket outlets within a specified distance of coordinates.
-   * @param lat - Latitude in decimal degrees
-   * @param lon - Longitude in decimal degrees
-   * @param maxDistance - Maximum distance in meters
-   * @param opts - Optional max results filter
-   * @returns Outlets near the location
-   * @see https://timetableapi.ptv.vic.gov.au/swagger/ui/index#!/Outlets
-   */
-  async outletsNearby(
-    lat: number,
-    lon: number,
-    maxDistance: number,
-    opts?: OutletsOptions,
-  ): Promise<OutletsNearbyResponse> {
-    return this.request(
-      outletsNearbyPath(lat, lon, maxDistance),
-      buildOutletsParams(opts),
-      OutletsNearbyResponseValidator,
-    );
-  }
-
-  /**
-   * Get the stopping pattern for a specific run (trip).
-   * @description Returns all stops along a run's journey with arrival/departure times.
-   * @param runRef - Run reference identifier
-   * @param routeType - Transport mode type
-   * @param opts - Optional expand, stop ID, and date/time filters
-   * @returns Stopping pattern with times for each stop
-   * @see https://timetableapi.ptv.vic.gov.au/swagger/ui/index#!/Patterns
-   */
-  async stoppingPattern(
-    runRef: string,
-    routeType: number,
-    opts?: StoppingPatternOptions,
-  ): Promise<StoppingPatternResponse> {
-    return this.request(
-      stoppingPatternPath(runRef, routeType),
-      buildStoppingPatternParams(opts),
-      StoppingPatternResponseValidator,
-    );
-  }
-
-  /**
-   * Get run details by run reference.
-   * @description Returns run information for all route types matching the run reference.
-   * @param runRef - Run reference identifier
-   * @param opts - Optional date filter and expand options
-   * @returns Run details
-   * @see https://timetableapi.ptv.vic.gov.au/swagger/ui/index#!/Runs
-   */
-  async runByRef(
-    runRef: string,
-    opts?: ExtendedRunOptions,
-  ): Promise<RunsResponse> {
-    return this.request(
-      runByRefPath(runRef),
-      buildRunParams(opts),
-      RunsResponseValidator,
-    );
-  }
-
-  /**
-   * Get run details by run reference and route type.
-   * @description Returns run information for a specific transport mode.
-   * @param runRef - Run reference identifier
-   * @param routeType - Transport mode type
-   * @param opts - Optional date filter and expand options
-   * @returns Run details
-   * @see https://timetableapi.ptv.vic.gov.au/swagger/ui/index#!/Runs
-   */
-  async runByRefAndType(
-    runRef: string,
-    routeType: number,
-    opts?: ExtendedRunOptions,
-  ): Promise<RunResponse> {
-    return this.request(
-      runByRefAndTypePath(runRef, routeType),
-      buildRunParams(opts),
-      RunResponseValidator,
-    );
-  }
-
-  /**
-   * Get all runs for a route by route ID.
-   * @description Returns all service runs for a route, optionally filtered by date.
-   * @param routeId - Route identifier
-   * @param opts - Optional date filter and expand options
-   * @returns Runs for the route
-   * @see https://timetableapi.ptv.vic.gov.au/swagger/ui/index#!/Runs
-   */
-  async runsForRoute(
-    routeId: number,
-    opts?: ExtendedRunOptions,
-  ): Promise<RunsResponse> {
-    return this.request(
-      runsForRoutePath(routeId),
-      buildRunParams(opts),
-      RunsResponseValidator,
-    );
-  }
-
-  /**
-   * Get detailed information for a specific stop.
-   * @description Returns stop name, location, amenities, accessibility, and routes serving the stop.
-   * @param stopId - Stop identifier
-   * @param routeType - Transport mode type
-   * @param opts - Optional flags for stop location, amenities, accessibility, contact, ticket info, and disruptions
-   * @returns Stop details with all requested information
-   * @see https://timetableapi.ptv.vic.gov.au/swagger/ui/index#!/Stops
-   */
-  async stopDetails(
-    stopId: number,
-    routeType: number,
-    opts?: StopDetailsOptions,
-  ): Promise<StopDetailsResponse> {
-    return this.request(
-      stopDetailsPath(stopId, routeType),
-      buildStopDetailsParams(opts),
-      StopDetailsResponseValidator,
-    );
-  }
+function joinDepartures<D extends s.Departure | s.PatternDeparture>(
+  response: Expanded & { departures: D[] },
+  disruptions: Record<string, s.Disruption>,
+): DepartureItem<D>[] {
+  return response.departures.map((d) => {
+    const at = d.estimated_departure_utc ?? d.scheduled_departure_utc;
+    return {
+      ...d,
+      when: at ? new Date(at) : undefined,
+      run: response.runs?.[d.run_ref],
+      route: response.routes?.[String(d.route_id)],
+      stop: response.stops?.[String(d.stop_id)],
+      direction: response.directions?.[String(d.direction_id)],
+      disruptions: (d.disruption_ids ?? []).map((id) => disruptions[String(id)]).filter((x): x is s.Disruption => !!x),
+    };
+  });
 }

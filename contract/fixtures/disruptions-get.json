@@ -1,0 +1,47 @@
+{
+ "request": {
+  "template": "/v3/disruptions/{disruption_id}",
+  "path": "/v3/disruptions/375902",
+  "query": ""
+ },
+ "status": 200,
+ "definition": "V3.DisruptionResponse",
+ "recorded_at": "2026-12-07T00:40:46.723Z",
+ "body": {
+  "disruption": {
+   "disruption_id": 375902,
+   "title": "The 11:27am Stony Point to Frankston service has been cancelled.",
+   "url": "http://ptv.vic.gov.au/live-travel-updates/",
+   "description": "The 11:27am Stony Point to Frankston service has been cancelled.",
+   "disruption_status": "Current",
+   "disruption_type": "Cancellation",
+   "published_on": "2026-12-06T23:57:49Z",
+   "last_updated": "2026-12-06T23:57:51Z",
+   "from_date": "2026-12-06T23:53:00Z",
+   "to_date": "2026-12-07T01:05:00Z",
+   "routes": [
+    {
+     "route_type": 0,
+     "route_id": 13,
+     "route_name": "Stony Point",
+     "route_number": "",
+     "route_gtfs_id": "2-STY",
+     "direction": {
+      "route_direction_id": 29,
+      "direction_id": 5,
+      "direction_name": "Frankston",
+      "service_time": ""
+     }
+    }
+   ],
+   "stops": [],
+   "colour": "#ffd500",
+   "display_on_board": false,
+   "display_status": false
+  },
+  "status": {
+   "version": "3.0",
+   "health": 1
+  }
+ }
+}

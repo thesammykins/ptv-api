@@ -1,25 +1,27 @@
 # AGENTS.md
 
-`@thesammykins/ptv-api` is a TypeScript client for the PTV Timetable API v3 only. It does not read GTFS Schedule or GTFS Realtime. Published version: 0.1.0 (npm, February 2026).
+`@thesammykins/ptv-api` is a TypeScript client for the PTV Timetable API v3 only. It does not read GTFS Schedule or GTFS Realtime. The source is 1.0.0; npm still has 0.1.0, and publishing or deprecating needs the owner's approval.
 
 ## Build and check
 
-- `npm ci`, then `npm run lint` (tsc), `npm run build` (tsup, ESM + CJS + d.ts).
-- `npm run test:e2e` calls the live API and reads the developer ID from `PTV_DEV_ID` or its alias `PTV_USER_ID`, and the key from `PTV_API_KEY`. Report a missing variable instead of substituting another one.
+- `npm ci`, then `npm run lint` (tsc) and `npm run build` (tsup: ESM, CJS, d.ts).
+- There is no test suite, by the owner's choice. Prove changes against the live API with throwaway scripts outside the repository, and with `npm run drift`.
+- Credentials: the developer ID is `PTV_TIMETABLE_DEV_ID` (aliases `PTV_USER_ID`, `PTV_API_USERID`, `PTV_DEV_ID`) and the signing key is `PTV_TIMETABLE_API_KEY` (alias `PTV_API_KEY`). These match the ptv CLI. Report a missing variable instead of substituting another one.
 - Never print the developer ID, the key, or a signed URL (it carries `devid` and `signature`).
+
+## Layout
+
+- `src/client.ts`: the `PTV` class. One resource namespace per Swagger tag, one options object per method.
+- `src/http/transport.ts`: signing, in-flight sharing, retries, per-attempt timeout, validation and drift reporting. `src/http/limiter.ts`: request spacing.
+- `src/ids.ts`: `RouteType` and the branded ID types. `src/errors.ts`: `PTVError` and `scrub`.
+- `src/schemas/generated.ts` and `types.ts` are generated. Do not edit them; edit `contract/` and run `npm run generate`.
 
 ## The contract
 
-- The source of truth is the Swagger document at `https://timetableapi.ptv.vic.gov.au/swagger/docs/v3`: 26 GET paths. Swagger marks no response field as required, so every `required` field in `src/schemas` is an assumption; confirm it against a live response before tightening a schema.
-- Signing: uppercase hex `HMAC-SHA1(key, path + "?" + query)`, with `devid` already in the query and `&signature=` appended last (`src/request.ts`).
-- A `/` inside a path segment, such as a search term like "Bourke St/Spencer St", breaks the signature even when percent-encoded.
-- `route_type` is 0 train, 1 tram, 2 bus, 3 V/Line, 4 night bus.
-- `healthcheck()` is an alias of `routeTypes()`; v3 has no health endpoint.
-- Live responses differ from Swagger, checked December 2026: many declared strings, numbers and booleans arrive as `null` (outlet business hours, `vehicle_descriptor.description`/`length`, most of `stop_accessibility`), `/v3/runs/{run_ref}/route_type/{route_type}` returns a `runs` array rather than `run`, `/v3/routes` returns `routes`, and stop details carry undeclared fields such as `stop_contact`, `stop_ticket` and `operating_hours`. Shape schemas from recorded live responses, not from Swagger alone.
-- `expand` accepts integer codes and names in any case (`3`, `Run`, `run` all work).
-
-## Public API as it is today
-
-- `new PTVClient(devId, apiKey, { baseUrl?, fetch?, timeout? })`. The README's object constructor, its `requestManager` option and several method names it lists do not exist; read `src/client.ts`, not the README.
-- Positional argument order differs between methods: `departures(routeType, stopId)`, `stopDetails(stopId, routeType)`, `stopsOnRoute(routeId, routeType)`.
-- `RequestManager` (`src/request-manager.ts`) deduplicates identical in-flight URLs and backs off after 429/5xx without retrying.
+- `contract/swagger-v3.json` is a copy of `https://timetableapi.ptv.vic.gov.au/swagger/docs/v3` (26 GET paths). Swagger marks nothing required or nullable and is wrong in places.
+- `contract/overlay.json` records where the live API differs, each entry citing the fixture that shows it, plus which fields are required and which are branded IDs. Only IDs, names and scheduled times are required.
+- `contract/fixtures/` holds recorded live responses. To check the contract: `npm run record-fixtures`, then `npm run drift`. When drift reports a field, add it to the overlay with the type the fixture shows and regenerate.
+- Signing: uppercase hex `HMAC-SHA1(key, path + "?" + query)`, with `devid` already in the query and `&signature=` appended last.
+- A `/` inside a path segment breaks the signature even when percent-encoded; `search` sends it as a space.
+- `expand` and `disruption_status` are sent as Swagger's integer codes.
+- Known live behaviour, checked December 2026: `/v3/routes` returns `routes` (Swagger says `route`); `/v3/runs/{ref}/route_type/{type}` returns `runs`; about half of Metro run refs answer 400 with route type 0; `/v3/outlets` ignores `max_results`.

@@ -1,0 +1,72 @@
+{
+ "request": {
+  "template": "/v3/outlets/location/{latitude},{longitude}",
+  "path": "/v3/outlets/location/-37.8183,144.9671",
+  "query": "max_distance=500&max_results=3"
+ },
+ "status": 200,
+ "definition": "V3.OutletGeolocationResponse",
+ "recorded_at": "2026-12-07T00:40:48.610Z",
+ "body": {
+  "outlets": [
+   {
+    "outlet_distance": 9.390366,
+    "outlet_slid_spid": "64404",
+    "outlet_name": "Flinders Street",
+    "outlet_business": "Flinders Street Station",
+    "outlet_latitude": -37.8183,
+    "outlet_longitude": 144.967,
+    "outlet_suburb": "Melbourne City",
+    "outlet_postcode": 3000,
+    "outlet_business_hour_mon": null,
+    "outlet_business_hour_tue": null,
+    "outlet_business_hour_wed": null,
+    "outlet_business_hour_thur": null,
+    "outlet_business_hour_fri": null,
+    "outlet_business_hour_sat": null,
+    "outlet_business_hour_sun": null,
+    "outlet_notes": null
+   },
+   {
+    "outlet_distance": 34.7445869,
+    "outlet_slid_spid": "1555",
+    "outlet_name": "Flinders Street Station",
+    "outlet_business": "Relay/Hub Convenience",
+    "outlet_latitude": -37.8181,
+    "outlet_longitude": 144.9674,
+    "outlet_suburb": "Melbourne",
+    "outlet_postcode": 3000,
+    "outlet_business_hour_mon": null,
+    "outlet_business_hour_tue": null,
+    "outlet_business_hour_wed": null,
+    "outlet_business_hour_thur": null,
+    "outlet_business_hour_fri": null,
+    "outlet_business_hour_sat": null,
+    "outlet_business_hour_sun": null,
+    "outlet_notes": null
+   },
+   {
+    "outlet_distance": 56.7847748,
+    "outlet_slid_spid": "19685",
+    "outlet_name": "St Kilda Road",
+    "outlet_business": "Swanston St Flinders St Fed Sq",
+    "outlet_latitude": -37.8181,
+    "outlet_longitude": 144.9677,
+    "outlet_suburb": "Melbourne City",
+    "outlet_postcode": 3000,
+    "outlet_business_hour_mon": null,
+    "outlet_business_hour_tue": null,
+    "outlet_business_hour_wed": null,
+    "outlet_business_hour_thur": null,
+    "outlet_business_hour_fri": null,
+    "outlet_business_hour_sat": null,
+    "outlet_business_hour_sun": null,
+    "outlet_notes": null
+   }
+  ],
+  "status": {
+   "version": "3.0",
+   "health": 1
+  }
+ }
+}

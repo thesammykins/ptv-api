@@ -1,0 +1,74 @@
+{
+ "request": {
+  "template": "/v3/disruptions/modes",
+  "path": "/v3/disruptions/modes",
+  "query": ""
+ },
+ "status": 200,
+ "definition": "V3.DisruptionModesResponse",
+ "recorded_at": "2026-12-07T00:40:47.140Z",
+ "body": {
+  "disruption_modes": [
+   {
+    "disruption_mode_name": "metro_train",
+    "disruption_mode": 1
+   },
+   {
+    "disruption_mode_name": "metro_bus",
+    "disruption_mode": 2
+   },
+   {
+    "disruption_mode_name": "metro_tram",
+    "disruption_mode": 3
+   },
+   {
+    "disruption_mode_name": "regional_coach",
+    "disruption_mode": 4
+   },
+   {
+    "disruption_mode_name": "regional_train",
+    "disruption_mode": 5
+   },
+   {
+    "disruption_mode_name": "regional_bus",
+    "disruption_mode": 7
+   },
+   {
+    "disruption_mode_name": "school_bus",
+    "disruption_mode": 8
+   },
+   {
+    "disruption_mode_name": "telebus",
+    "disruption_mode": 9
+   },
+   {
+    "disruption_mode_name": "night_bus",
+    "disruption_mode": 10
+   },
+   {
+    "disruption_mode_name": "ferry",
+    "disruption_mode": 11
+   },
+   {
+    "disruption_mode_name": "interstate_train",
+    "disruption_mode": 12
+   },
+   {
+    "disruption_mode_name": "skybus",
+    "disruption_mode": 13
+   },
+   {
+    "disruption_mode_name": "taxi",
+    "disruption_mode": 14
+   },
+   {
+    "disruption_mode_name": "general",
+    "disruption_mode": 100
+   }
+  ],
+  "status": {
+   "version": "3.0",
+   "health": 1
+  }
+ }
+}

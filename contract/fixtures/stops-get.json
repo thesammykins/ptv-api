@@ -1,0 +1,313 @@
+{
+ "request": {
+  "template": "/v3/stops/{stop_id}/route_type/{route_type}",
+  "path": "/v3/stops/1071/route_type/0",
+  "query": "stop_location=true&stop_amenities=true&stop_accessibility=true&stop_contact=true&stop_ticket=true&stop_staffing=true&stop_disruptions=true"
+ },
+ "status": 200,
+ "definition": "V3.StopResponse",
+ "recorded_at": "2026-12-07T00:40:43.121Z",
+ "body": {
+  "stop": {
+   "point_id": 11212,
+   "operating_hours": "",
+   "mode_id": 2,
+   "station_details_id": 0,
+   "flexible_stop_opening_hours": "",
+   "stop_contact": {
+    "lost_property_contact_number": null,
+    "phone": "",
+    "lost_property": "03 9610 7512",
+    "feedback": "1800 800 007"
+   },
+   "stop_ticket": {
+    "ticket_type": "",
+    "zone": "Zone 1",
+    "is_free_fare_zone": false,
+    "ticket_machine": true,
+    "ticket_checks": true,
+    "vline_reservation": false,
+    "ticket_zones": [
+     1
+    ]
+   },
+   "disruption_ids": [],
+   "station_type": null,
+   "station_description": null,
+   "route_type": 0,
+   "stop_location": {
+    "postcode": 3000,
+    "municipality": "Melbourne",
+    "municipality_id": 30,
+    "primary_stop_name": "Swanston",
+    "road_type_primary": "St",
+    "second_stop_name": "Flinders",
+    "road_type_second": "St",
+    "bay_nbr": 0,
+    "suburb": "Melbourne City",
+    "gps": {
+     "latitude": -37.81831,
+     "longitude": 144.966965
+    }
+   },
+   "stop_amenities": {
+    "seat_type": "Seat",
+    "pay_phone": true,
+    "indoor_waiting_area": true,
+    "sheltered_waiting_area": true,
+    "bicycle_rack": 0,
+    "bicycle_cage": false,
+    "bicycle_locker": 0,
+    "luggage_locker": 0,
+    "kiosk": true,
+    "seat": "",
+    "stairs": "",
+    "baby_change_facility": "",
+    "parkiteer": null,
+    "replacement_bus_stop_loc": "",
+    "QTEM": null,
+    "bike_storage": null,
+    "PID": null,
+    "ATM": null,
+    "travellers_aid": null,
+    "premium_stop": null,
+    "PSOs": null,
+    "melb_bike_share": null,
+    "luggage_storage": null,
+    "luggage_check_in": null,
+    "toilet": true,
+    "taxi_rank": false,
+    "car_parking": "0",
+    "cctv": true
+   },
+   "stop_accessibility": {
+    "lighting": true,
+    "platform_number": null,
+    "audio_customer_information": null,
+    "escalator": true,
+    "hearing_loop": false,
+    "lift": true,
+    "stairs": true,
+    "stop_accessible": null,
+    "tactile_ground_surface_indicator": true,
+    "waiting_room": null,
+    "wheelchair": {
+     "accessible_ramp": false,
+     "parking": null,
+     "telephone": true,
+     "toilet": true,
+     "low_ticket_counter": null,
+     "manouvering": null,
+     "raised_platform": null,
+     "ramp": null,
+     "secondary_path": null,
+     "raised_platform_shelther": null,
+     "steep_ramp": null
+    }
+   },
+   "stop_staffing": {
+    "fri_am_from": "",
+    "fri_am_to": "",
+    "fri_pm_from": "",
+    "fri_pm_to": "",
+    "mon_am_from": "",
+    "mon_am_to": "",
+    "mon_pm_from": "",
+    "mon_pm_to": "",
+    "ph_additional_text": "",
+    "ph_from": "",
+    "ph_to": "",
+    "sat_am_from": "",
+    "sat_am_to": "",
+    "sat_pm_from": "",
+    "sat_pm_to": "",
+    "sun_am_from": "",
+    "sun_am_to": "",
+    "sun_pm_from": "",
+    "sun_pm_to": "",
+    "thu_am_from": "",
+    "thu_am_to": "",
+    "thu_pm_from": "",
+    "thu_pm_to": "",
+    "tue_am_from": "",
+    "tue_am_to": "",
+    "tue_pm_from": "",
+    "tue_pm_to": "",
+    "wed_am_from": "",
+    "wed_am_to": "",
+    "wed_pm_from": "",
+    "wed_pm_To": ""
+   },
+   "routes": [
+    {
+     "route_type": 0,
+     "route_id": 1,
+     "route_name": "Alamein",
+     "route_number": "",
+     "route_gtfs_id": "2-ALM",
+     "geopath": []
+    },
+    {
+     "route_type": 0,
+     "route_id": 2,
+     "route_name": "Belgrave",
+     "route_number": "",
+     "route_gtfs_id": "2-BEG",
+     "geopath": []
+    },
+    {
+     "route_type": 0,
+     "route_id": 3,
+     "route_name": "Craigieburn",
+     "route_number": "",
+     "route_gtfs_id": "2-CGB",
+     "geopath": []
+    },
+    {
+     "route_type": 0,
+     "route_id": 5,
+     "route_name": "Mernda",
+     "route_number": "",
+     "route_gtfs_id": "2-MDD",
+     "geopath": []
+    },
+    {
+     "route_type": 0,
+     "route_id": 6,
+     "route_name": "Frankston",
+     "route_number": "",
+     "route_gtfs_id": "2-FKN",
+     "geopath": []
+    },
+    {
+     "route_type": 0,
+     "route_id": 7,
+     "route_name": "Glen Waverley",
+     "route_number": "",
+     "route_gtfs_id": "2-GWY",
+     "geopath": []
+    },
+    {
+     "route_type": 0,
+     "route_id": 8,
+     "route_name": "Hurstbridge",
+     "route_number": "",
+     "route_gtfs_id": "2-HBE",
+     "geopath": []
+    },
+    {
+     "route_type": 0,
+     "route_id": 9,
+     "route_name": "Lilydale",
+     "route_number": "",
+     "route_gtfs_id": "2-LIL",
+     "geopath": []
+    },
+    {
+     "route_type": 0,
+     "route_id": 12,
+     "route_name": "Sandringham",
+     "route_number": "",
+     "route_gtfs_id": "2-SHM",
+     "geopath": []
+    },
+    {
+     "route_type": 0,
+     "route_id": 15,
+     "route_name": "Upfield",
+     "route_number": "",
+     "route_gtfs_id": "2-UFD",
+     "geopath": []
+    },
+    {
+     "route_type": 0,
+     "route_id": 16,
+     "route_name": "Werribee",
+     "route_number": "",
+     "route_gtfs_id": "2-WER",
+     "geopath": []
+    },
+    {
+     "route_type": 0,
+     "route_id": 17,
+     "route_name": "Williamstown",
+     "route_number": "",
+     "route_gtfs_id": "2-WIL",
+     "geopath": []
+    },
+    {
+     "route_type": 0,
+     "route_id": 1482,
+     "route_name": "Flemington Racecourse",
+     "route_number": "",
+     "route_gtfs_id": "2-RCE",
+     "geopath": []
+    },
+    {
+     "route_type": 3,
+     "route_id": 1717,
+     "route_name": "Batemans Bay - Melbourne via Bairnsdale",
+     "route_number": "",
+     "route_gtfs_id": "5-V09",
+     "geopath": []
+    },
+    {
+     "route_type": 3,
+     "route_id": 1717,
+     "route_name": "Batemans Bay - Melbourne via Bairnsdale",
+     "route_number": "",
+     "route_gtfs_id": "1-V09",
+     "geopath": []
+    },
+    {
+     "route_type": 3,
+     "route_id": 1718,
+     "route_name": "Canberra - Melbourne via Bairnsdale",
+     "route_number": "",
+     "route_gtfs_id": "5-V13",
+     "geopath": []
+    },
+    {
+     "route_type": 3,
+     "route_id": 1718,
+     "route_name": "Canberra - Melbourne via Bairnsdale",
+     "route_number": "",
+     "route_gtfs_id": "1-V13",
+     "geopath": []
+    },
+    {
+     "route_type": 3,
+     "route_id": 1719,
+     "route_name": "Sale - Melbourne via Maffra & Traralgon",
+     "route_number": "",
+     "route_gtfs_id": "5-V43",
+     "geopath": []
+    },
+    {
+     "route_type": 3,
+     "route_id": 1719,
+     "route_name": "Sale - Melbourne via Maffra & Traralgon",
+     "route_number": "",
+     "route_gtfs_id": "1-V43",
+     "geopath": []
+    },
+    {
+     "route_type": 3,
+     "route_id": 1720,
+     "route_name": "Cowes and Inverloch - Melbourne via Dandenong & Koo Wee Rup",
+     "route_number": "",
+     "route_gtfs_id": "5-V15",
+     "geopath": []
+    }
+   ],
+   "stop_id": 1071,
+   "stop_name": "Flinders Street ",
+   "stop_landmark": ""
+  },
+  "disruptions": {},
+  "status": {
+   "version": "3.0",
+   "health": 1
+  }
+ }
+}

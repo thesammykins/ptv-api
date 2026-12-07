@@ -1,0 +1,435 @@
+{
+ "request": {
+  "template": "/v3/stops/route/{route_id}/route_type/{route_type}",
+  "path": "/v3/stops/route/1/route_type/0",
+  "query": ""
+ },
+ "status": 200,
+ "definition": "V3.StopsOnRouteResponse",
+ "recorded_at": "2026-12-07T00:40:42.690Z",
+ "body": {
+  "stops": [
+   {
+    "disruption_ids": [],
+    "stop_suburb": "Ashburton",
+    "route_type": 0,
+    "stop_latitude": -37.8683167,
+    "stop_longitude": 145.079666,
+    "stop_sequence": 0,
+    "stop_ticket": {
+     "ticket_type": "",
+     "zone": "Zone 1",
+     "is_free_fare_zone": false,
+     "ticket_machine": true,
+     "ticket_checks": false,
+     "vline_reservation": false,
+     "ticket_zones": [
+      1
+     ]
+    },
+    "interchange": [],
+    "stop_id": 1002,
+    "stop_name": "Alamein Station",
+    "stop_landmark": ""
+   },
+   {
+    "disruption_ids": [],
+    "stop_suburb": "Ashburton",
+    "route_type": 0,
+    "stop_latitude": -37.86197,
+    "stop_longitude": 145.081345,
+    "stop_sequence": 0,
+    "stop_ticket": {
+     "ticket_type": "",
+     "zone": "Zone 1",
+     "is_free_fare_zone": false,
+     "ticket_machine": false,
+     "ticket_checks": true,
+     "vline_reservation": false,
+     "ticket_zones": [
+      1
+     ]
+    },
+    "interchange": [],
+    "stop_id": 1010,
+    "stop_name": "Ashburton Station",
+    "stop_landmark": ""
+   },
+   {
+    "disruption_ids": [],
+    "stop_suburb": "Hawthorn East",
+    "route_type": 0,
+    "stop_latitude": -37.8224,
+    "stop_longitude": 145.045837,
+    "stop_sequence": 0,
+    "stop_ticket": {
+     "ticket_type": "",
+     "zone": "Zone 1",
+     "is_free_fare_zone": false,
+     "ticket_machine": true,
+     "ticket_checks": false,
+     "vline_reservation": false,
+     "ticket_zones": [
+      1
+     ]
+    },
+    "interchange": [],
+    "stop_id": 1012,
+    "stop_name": "Auburn Station",
+    "stop_landmark": ""
+   },
+   {
+    "disruption_ids": [],
+    "stop_suburb": "Burnley",
+    "route_type": 0,
+    "stop_latitude": -37.8275566,
+    "stop_longitude": 145.007553,
+    "stop_sequence": 0,
+    "stop_ticket": {
+     "ticket_type": "",
+     "zone": "Zone 1",
+     "is_free_fare_zone": false,
+     "ticket_machine": true,
+     "ticket_checks": true,
+     "vline_reservation": false,
+     "ticket_zones": [
+      1
+     ]
+    },
+    "interchange": [],
+    "stop_id": 1030,
+    "stop_name": "Burnley Station",
+    "stop_landmark": ""
+   },
+   {
+    "disruption_ids": [],
+    "stop_suburb": "Glen Iris",
+    "route_type": 0,
+    "stop_latitude": -37.8515625,
+    "stop_longitude": 145.0805,
+    "stop_sequence": 0,
+    "stop_ticket": {
+     "ticket_type": "",
+     "zone": "Zone 1",
+     "is_free_fare_zone": false,
+     "ticket_machine": true,
+     "ticket_checks": false,
+     "vline_reservation": false,
+     "ticket_zones": [
+      1
+     ]
+    },
+    "interchange": [],
+    "stop_id": 1031,
+    "stop_name": "Burwood Station",
+    "stop_landmark": ""
+   },
+   {
+    "disruption_ids": [],
+    "stop_suburb": "Camberwell",
+    "route_type": 0,
+    "stop_latitude": -37.8265648,
+    "stop_longitude": 145.058685,
+    "stop_sequence": 0,
+    "stop_ticket": {
+     "ticket_type": "",
+     "zone": "Zone 1",
+     "is_free_fare_zone": false,
+     "ticket_machine": true,
+     "ticket_checks": false,
+     "vline_reservation": false,
+     "ticket_zones": [
+      1
+     ]
+    },
+    "interchange": [],
+    "stop_id": 1032,
+    "stop_name": "Camberwell Station",
+    "stop_landmark": ""
+   },
+   {
+    "disruption_ids": [],
+    "stop_suburb": "Richmond",
+    "route_type": 0,
+    "stop_latitude": -37.8264046,
+    "stop_longitude": 144.99707,
+    "stop_sequence": 0,
+    "stop_ticket": {
+     "ticket_type": "",
+     "zone": "Zone 1",
+     "is_free_fare_zone": false,
+     "ticket_machine": true,
+     "ticket_checks": false,
+     "vline_reservation": false,
+     "ticket_zones": [
+      1
+     ]
+    },
+    "interchange": [],
+    "stop_id": 1059,
+    "stop_name": "East Richmond Station",
+    "stop_landmark": ""
+   },
+   {
+    "disruption_ids": [],
+    "stop_suburb": "Melbourne City",
+    "route_type": 0,
+    "stop_latitude": -37.8119774,
+    "stop_longitude": 144.955658,
+    "stop_sequence": 0,
+    "stop_ticket": {
+     "ticket_type": "",
+     "zone": "Zone 1",
+     "is_free_fare_zone": false,
+     "ticket_machine": true,
+     "ticket_checks": true,
+     "vline_reservation": false,
+     "ticket_zones": [
+      1
+     ]
+    },
+    "interchange": [],
+    "stop_id": 1068,
+    "stop_name": "Flagstaff Station",
+    "stop_landmark": ""
+   },
+   {
+    "disruption_ids": [],
+    "stop_suburb": "Melbourne City",
+    "route_type": 0,
+    "stop_latitude": -37.81831,
+    "stop_longitude": 144.966965,
+    "stop_sequence": 0,
+    "stop_ticket": {
+     "ticket_type": "",
+     "zone": "Zone 1",
+     "is_free_fare_zone": false,
+     "ticket_machine": true,
+     "ticket_checks": true,
+     "vline_reservation": false,
+     "ticket_zones": [
+      1
+     ]
+    },
+    "interchange": [],
+    "stop_id": 1071,
+    "stop_name": "Flinders Street Station",
+    "stop_landmark": ""
+   },
+   {
+    "disruption_ids": [],
+    "stop_suburb": "Hawthorn",
+    "route_type": 0,
+    "stop_latitude": -37.8214645,
+    "stop_longitude": 145.036438,
+    "stop_sequence": 0,
+    "stop_ticket": {
+     "ticket_type": "",
+     "zone": "Zone 1",
+     "is_free_fare_zone": false,
+     "ticket_machine": true,
+     "ticket_checks": true,
+     "vline_reservation": false,
+     "ticket_zones": [
+      1
+     ]
+    },
+    "interchange": [],
+    "stop_id": 1080,
+    "stop_name": "Glenferrie Station",
+    "stop_landmark": ""
+   },
+   {
+    "disruption_ids": [],
+    "stop_suburb": "Camberwell",
+    "route_type": 0,
+    "stop_latitude": -37.8439827,
+    "stop_longitude": 145.075562,
+    "stop_sequence": 0,
+    "stop_ticket": {
+     "ticket_type": "",
+     "zone": "Zone 1",
+     "is_free_fare_zone": false,
+     "ticket_machine": true,
+     "ticket_checks": false,
+     "vline_reservation": false,
+     "ticket_zones": [
+      1
+     ]
+    },
+    "interchange": [],
+    "stop_id": 1087,
+    "stop_name": "Hartwell Station",
+    "stop_landmark": ""
+   },
+   {
+    "disruption_ids": [],
+    "stop_suburb": "Hawthorn",
+    "route_type": 0,
+    "stop_latitude": -37.8218231,
+    "stop_longitude": 145.0229,
+    "stop_sequence": 0,
+    "stop_ticket": {
+     "ticket_type": "",
+     "zone": "Zone 1",
+     "is_free_fare_zone": false,
+     "ticket_machine": true,
+     "ticket_checks": false,
+     "vline_reservation": false,
+     "ticket_zones": [
+      1
+     ]
+    },
+    "interchange": [],
+    "stop_id": 1090,
+    "stop_name": "Hawthorn Station",
+    "stop_landmark": ""
+   },
+   {
+    "disruption_ids": [],
+    "stop_suburb": "Melbourne City",
+    "route_type": 0,
+    "stop_latitude": -37.8099365,
+    "stop_longitude": 144.9626,
+    "stop_sequence": 0,
+    "stop_ticket": {
+     "ticket_type": "",
+     "zone": "Zone 1",
+     "is_free_fare_zone": false,
+     "ticket_machine": true,
+     "ticket_checks": true,
+     "vline_reservation": false,
+     "ticket_zones": [
+      1
+     ]
+    },
+    "interchange": [],
+    "stop_id": 1120,
+    "stop_name": "Melbourne Central Station",
+    "stop_landmark": ""
+   },
+   {
+    "disruption_ids": [],
+    "stop_suburb": "Melbourne City",
+    "route_type": 0,
+    "stop_latitude": -37.8110542,
+    "stop_longitude": 144.9729,
+    "stop_sequence": 0,
+    "stop_ticket": {
+     "ticket_type": "",
+     "zone": "Zone 1",
+     "is_free_fare_zone": false,
+     "ticket_machine": true,
+     "ticket_checks": false,
+     "vline_reservation": false,
+     "ticket_zones": [
+      1
+     ]
+    },
+    "interchange": [],
+    "stop_id": 1155,
+    "stop_name": "Parliament Station",
+    "stop_landmark": ""
+   },
+   {
+    "disruption_ids": [],
+    "stop_suburb": "Richmond",
+    "route_type": 0,
+    "stop_latitude": -37.8240738,
+    "stop_longitude": 144.990158,
+    "stop_sequence": 0,
+    "stop_ticket": {
+     "ticket_type": "",
+     "zone": "Zone 1",
+     "is_free_fare_zone": false,
+     "ticket_machine": true,
+     "ticket_checks": true,
+     "vline_reservation": false,
+     "ticket_zones": [
+      1
+     ]
+    },
+    "interchange": [],
+    "stop_id": 1162,
+    "stop_name": "Richmond Station",
+    "stop_landmark": ""
+   },
+   {
+    "disruption_ids": [],
+    "stop_suburb": "Camberwell",
+    "route_type": 0,
+    "stop_latitude": -37.8315,
+    "stop_longitude": 145.069641,
+    "stop_sequence": 0,
+    "stop_ticket": {
+     "ticket_type": "",
+     "zone": "Zone 1",
+     "is_free_fare_zone": false,
+     "ticket_machine": true,
+     "ticket_checks": false,
+     "vline_reservation": false,
+     "ticket_zones": [
+      1
+     ]
+    },
+    "interchange": [],
+    "stop_id": 1166,
+    "stop_name": "Riversdale Station",
+    "stop_landmark": ""
+   },
+   {
+    "disruption_ids": [],
+    "stop_suburb": "Melbourne City",
+    "route_type": 0,
+    "stop_latitude": -37.8179321,
+    "stop_longitude": 144.951416,
+    "stop_sequence": 0,
+    "stop_ticket": {
+     "ticket_type": "",
+     "zone": "Zone 1",
+     "is_free_fare_zone": false,
+     "ticket_machine": true,
+     "ticket_checks": true,
+     "vline_reservation": true,
+     "ticket_zones": [
+      1
+     ]
+    },
+    "interchange": [],
+    "stop_id": 1181,
+    "stop_name": "Southern Cross Station",
+    "stop_landmark": ""
+   },
+   {
+    "disruption_ids": [],
+    "stop_suburb": "Camberwell",
+    "route_type": 0,
+    "stop_latitude": -37.8357124,
+    "stop_longitude": 145.0703,
+    "stop_sequence": 0,
+    "stop_ticket": {
+     "ticket_type": "",
+     "zone": "Zone 1",
+     "is_free_fare_zone": false,
+     "ticket_machine": true,
+     "ticket_checks": false,
+     "vline_reservation": false,
+     "ticket_zones": [
+      1
+     ]
+    },
+    "interchange": [],
+    "stop_id": 1213,
+    "stop_name": "Willison Station",
+    "stop_landmark": ""
+   }
+  ],
+  "disruptions": {},
+  "geopath": [],
+  "RequestUrl": [],
+  "status": {
+   "version": "3.0",
+   "health": 1
+  }
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "request": {
+  "template": "/v3/fare_estimate/min_zone/{minZone}/max_zone/{maxZone}",
+  "path": "/v3/fare_estimate/min_zone/1/max_zone/2",
+  "query": ""
+ },
+ "status": 200,
+ "definition": "V3.FareEstimateResponse",
+ "recorded_at": "2026-12-07T00:40:47.563Z",
+ "body": {
+  "FareEstimateResultStatus": {
+   "StatusCode": 0,
+   "Message": "success"
+  },
+  "FareEstimateResult": {
+   "IsEarlyBird": false,
+   "IsJourneyInFreeTramZone": false,
+   "IsThisWeekendJourney": false,
+   "ZoneInfo": {
+    "MinZone": 1,
+    "MaxZone": 2,
+    "UniqueZones": [
+     1,
+     2
+    ]
+   },
+   "PassengerFares": [
+    {
+     "PassengerType": "fullFare",
+     "Fare2HourPeak": 2.85,
+     "Fare2HourOffPeak": 2.85,
+     "FareDailyPeak": 5.7,
+     "FareDailyOffPeak": 5.7,
+     "Pass7Days": 28.5,
+     "Pass28To69DayPerDay": 3.42,
+     "Pass70PlusDayPerDay": 3.42,
+     "WeekendCap": 4,
+     "HolidayCap": 4
+    },
+    {
+     "PassengerType": "concession",
+     "Fare2HourPeak": 1.42,
+     "Fare2HourOffPeak": 1.42,
+     "FareDailyPeak": 2.85,
+     "FareDailyOffPeak": 2.85,
+     "Pass7Days": 14.25,
+     "Pass28To69DayPerDay": 1.71,
+     "Pass70PlusDayPerDay": 1.71,
+     "WeekendCap": 2,
+     "HolidayCap": 2
+    },
+    {
+     "PassengerType": "senior",
+     "Fare2HourPeak": 1.42,
+     "Fare2HourOffPeak": 1.42,
+     "FareDailyPeak": 2.85,
+     "FareDailyOffPeak": 2.85,
+     "Pass7Days": 14.25,
+     "Pass28To69DayPerDay": 1.71,
+     "Pass70PlusDayPerDay": 1.71,
+     "WeekendCap": 0,
+     "HolidayCap": 2
+    },
+    {
+     "PassengerType": "youthMyki",
+     "Fare2HourPeak": 0,
+     "Fare2HourOffPeak": 0,
+     "FareDailyPeak": 0,
+     "FareDailyOffPeak": 0,
+     "Pass7Days": 0,
+     "Pass28To69DayPerDay": 0,
+     "Pass70PlusDayPerDay": 0,
+     "WeekendCap": 0,
+     "HolidayCap": 0
+    }
+   ]
+  }
+ }
+}
