@@ -1,0 +1,26 @@
+name: Contract drift
+
+on:
+  schedule:
+    - cron: "0 20 * * 0" # Mondays 07:00 Melbourne (AEDT)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  drift:
+    name: Live responses match the contract
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24.x
+          cache: npm
+      - run: npm ci
+      - run: npm run record-fixtures
+        env:
+          PTV_TIMETABLE_DEV_ID: ${{ secrets.PTV_TIMETABLE_DEV_ID }}
+          PTV_TIMETABLE_API_KEY: ${{ secrets.PTV_TIMETABLE_API_KEY }}
+      - run: npm run drift
